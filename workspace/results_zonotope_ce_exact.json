@@ -1,0 +1,492 @@
+{
+ "rows": [
+  {
+   "n": 4,
+   "u": [
+    3,
+    0,
+    2,
+    0
+   ],
+   "v": [
+    0,
+    2,
+    2,
+    -3
+   ],
+   "f_star": "-25/2",
+   "f_star_float": -12.5,
+   "n_minimisers": 2,
+   "minimisers": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "n_vertices": 6,
+   "n_vertex_image_x": 6,
+   "g_exact": "0",
+   "g_vertex": "100",
+   "gap": "100",
+   "gap_float": 100.0,
+   "minimiser_is_vertex_image": false,
+   "restricted_eigs": [
+    -23.589217201991353,
+    223.08921720199135
+   ],
+   "indefinite": true,
+   "A_diag": [
+    -9.0,
+    0.0,
+    -4.0,
+    0.0
+   ],
+   "B_diag": [
+    0.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "den_min": 2.0
+  },
+  {
+   "n": 4,
+   "u": [
+    -2,
+    0,
+    3,
+    -1
+   ],
+   "v": [
+    2,
+    -2,
+    -1,
+    3
+   ],
+   "f_star": "-4",
+   "f_star_float": -4.0,
+   "n_minimisers": 2,
+   "minimisers": [
+    [
+     1,
+     -1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     1,
+     -1,
+     1
+    ]
+   ],
+   "n_vertices": 8,
+   "n_vertex_image_x": 8,
+   "g_exact": "0",
+   "g_vertex": "4",
+   "gap": "4",
+   "gap_float": 4.0,
+   "minimiser_is_vertex_image": false,
+   "restricted_eigs": [
+    -29.728187440104094,
+    87.7281874401041
+   ],
+   "indefinite": true,
+   "A_diag": [
+    -4.0,
+    0.0,
+    -9.0,
+    -1.0
+   ],
+   "B_diag": [
+    4.0,
+    4.0,
+    1.0,
+    9.0
+   ],
+   "den_min": 1.0
+  },
+  {
+   "n": 4,
+   "u": [
+    -1,
+    1,
+    2,
+    1
+   ],
+   "v": [
+    2,
+    -1,
+    -1,
+    -2
+   ],
+   "f_star": "-9/5",
+   "f_star_float": -1.8,
+   "n_minimisers": 4,
+   "minimisers": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "n_vertices": 6,
+   "n_vertex_image_x": 6,
+   "g_exact": "0",
+   "g_vertex": "8",
+   "gap": "8",
+   "gap_float": 8.0,
+   "minimiser_is_vertex_image": false,
+   "restricted_eigs": [
+    -12.24852106514793,
+    23.248521065147933
+   ],
+   "indefinite": true,
+   "A_diag": [
+    -1.0,
+    -1.0,
+    -4.0,
+    -1.0
+   ],
+   "B_diag": [
+    4.0,
+    1.0,
+    1.0,
+    4.0
+   ],
+   "den_min": 1.0
+  },
+  {
+   "n": 4,
+   "u": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "v": [
+    2,
+    -1,
+    2,
+    -2
+   ],
+   "f_star": "-9/2",
+   "f_star_float": -4.5,
+   "n_minimisers": 4,
+   "minimisers": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "n_vertices": 6,
+   "n_vertex_image_x": 6,
+   "g_exact": "0",
+   "g_vertex": "36",
+   "gap": "36",
+   "gap_float": 36.0,
+   "minimiser_is_vertex_image": false,
+   "restricted_eigs": [
+    -7.750905785210916,
+    61.25090578521092
+   ],
+   "indefinite": true,
+   "A_diag": [
+    0.0,
+    -1.0,
+    -4.0,
+    0.0
+   ],
+   "B_diag": [
+    4.0,
+    1.0,
+    4.0,
+    4.0
+   ],
+   "den_min": 2.0
+  },
+  {
+   "n": 4,
+   "u": [
+    -3,
+    0,
+    -1,
+    0
+   ],
+   "v": [
+    -1,
+    2,
+    2,
+    -2
+   ],
+   "f_star": "-8",
+   "f_star_float": -8.0,
+   "n_minimisers": 4,
+   "minimisers": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     -1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   "n_vertices": 6,
+   "n_vertex_image_x": 6,
+   "g_exact": "0",
+   "g_vertex": "64",
+   "gap": "64",
+   "gap_float": 64.0,
+   "minimiser_is_vertex_image": false,
+   "restricted_eigs": [
+    -10.558665724632638,
+    104.55866572463262
+   ],
+   "indefinite": true,
+   "A_diag": [
+    -9.0,
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "B_diag": [
+    1.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "den_min": 2.0
+  },
+  {
+   "n": 4,
+   "u": [
+    3,
+    3,
+    -2,
+    2
+   ],
+   "v": [
+    0,
+    -1,
+    -2,
+    1
+   ],
+   "f_star": "-36",
+   "f_star_float": -36.0,
+   "n_minimisers": 2,
+   "minimisers": [
+    [
+     1,
+     1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     1,
+     1
+    ]
+   ],
+   "n_vertices": 8,
+   "n_vertex_image_x": 8,
+   "g_exact": "0",
+   "g_vertex": "80",
+   "gap": "80",
+   "gap_float": 80.0,
+   "minimiser_is_vertex_image": false,
+   "restricted_eigs": [
+    -67.18816233005415,
+    257.1881623300542
+   ],
+   "indefinite": true,
+   "A_diag": [
+    -9.0,
+    -9.0,
+    -4.0,
+    -4.0
+   ],
+   "B_diag": [
+    0.0,
+    1.0,
+    4.0,
+    1.0
+   ],
+   "den_min": 1.0
+  }
+ ],
+ "summary": {
+  "n_cases": 6,
+  "n_genuine_counterexamples": 6,
+  "genuine": [
+   {
+    "u": [
+     3,
+     0,
+     2,
+     0
+    ],
+    "v": [
+     0,
+     2,
+     2,
+     -3
+    ],
+    "f_star": "-25/2",
+    "gap": "100",
+    "n_vertices": 6
+   },
+   {
+    "u": [
+     -2,
+     0,
+     3,
+     -1
+    ],
+    "v": [
+     2,
+     -2,
+     -1,
+     3
+    ],
+    "f_star": "-4",
+    "gap": "4",
+    "n_vertices": 8
+   },
+   {
+    "u": [
+     -1,
+     1,
+     2,
+     1
+    ],
+    "v": [
+     2,
+     -1,
+     -1,
+     -2
+    ],
+    "f_star": "-9/5",
+    "gap": "8",
+    "n_vertices": 6
+   },
+   {
+    "u": [
+     0,
+     1,
+     2,
+     0
+    ],
+    "v": [
+     2,
+     -1,
+     2,
+     -2
+    ],
+    "f_star": "-9/2",
+    "gap": "36",
+    "n_vertices": 6
+   },
+   {
+    "u": [
+     -3,
+     0,
+     -1,
+     0
+    ],
+    "v": [
+     -1,
+     2,
+     2,
+     -2
+    ],
+    "f_star": "-8",
+    "gap": "64",
+    "n_vertices": 6
+   },
+   {
+    "u": [
+     3,
+     3,
+     -2,
+     2
+    ],
+    "v": [
+     0,
+     -1,
+     -2,
+     1
+    ],
+    "f_star": "-36",
+    "gap": "80",
+    "n_vertices": 8
+   }
+  ],
+  "all_indefinite": true,
+  "all_rank1": true
+ }
+}

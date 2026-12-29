@@ -50,6 +50,9 @@
 - **命题 P（rank-1 PSD 的 Shor 松弛精确性二分，final）**：设 A = B = aaᵀ、α = 0、β = 1，f(x) = (aᵀx)²/((aᵀx)²+1)，r = min_x |aᵀx|。则 f* = r²/(1+r²)，m(a) = (max_i|a_i| − Σ_{j≠i}|a_j|)_+²；Shor 松弛精确当且仅当 a 有主导坐标或 r = 0；主导时最优解是贪心分割向量（x_{i*} = sign(a_{i*})、x_j = −sign(a_j)），不是 sign(a)。
 - **命题 Q（三角形加强 SDP，final）**：a = (1,…,1)、n 为奇数时，即使加入全部三角形不等式，认证间隙仍恰为 1/4，不能闭合。
 - **命题 R（低秩 zonotope 顶点枚举，final）**：Lemma S 给出凹情形（D_A − f*D_B ⪯ 0）顶点枚举充分的判据；并给出满足 rank(A) = rank(B) = 1、A_ii ≤ 0、B_ii ≥ 0 的精确反例，说明朴素的顶点枚举不成立。
+- **命题 S（final）**：Lemma S 的凹性假设不必要（n = 3 精确反例）；重启成功率恰为 1 − (1 − p₁)^R，p₁ 为吸引域比例。
+- **命题 T（final）**：显式构造的秩二实例族上，三角形加强 SDP 的认证间隙恰为 1/3，不能闭合。
+- **Lemma T（final）**：若 min_{y∈Z} q(y) 在 Z 的某个顶点取到，则 min_{y∈Y} q(y) = min_{v∈V(Z)} q(v)，即顶点枚举精确。
 
 ### 三角形加强 SDP 的效果（n = 12, 14 一般实例）
 - random 与 F4 实例 8/8 认证间隙闭合到 10⁻⁹–10⁻⁷；F5（rank = 2）不闭合（仅缩小约 2–4 倍）；平均耗时约为 Shor 的 76.5 倍（0.43–0.79 s 对 0.006–0.012 s）。
@@ -57,7 +60,7 @@
 
 ## 目录结构
 
-    reports/      四份最终研究报告（Markdown）与已验证定理文本
+    reports/      七份最终研究报告（Markdown）与已验证定理文本
     workspace/    代码（fqp_core.py、run_*.py、verify_*.py）与结果 JSON（results_*.json）
 
 ## 运行方式
@@ -79,6 +82,14 @@
 ## 结论（一句话）
 
 内层求解器带误差时，Dinkelbach 的迭代行为与认证下界已有严格结果；启发式内层（谱 / SDP / 投影梯度 + 局部搜索）在本试点中常有效但不保证；低秩并不带来易解性——rank-1 PSD 等价于数划分，Shor 松弛只在主导坐标或 r = 0 时精确；三角形加强 SDP 能闭合 random / F4 的间隙，但闭合不了 rank-1 PSD 与 F5 的间隙。
+
+## 二次开发
+
+在 Moonshine 开源智能体的研究流程之上，我们为分式 QP 问题写了领域代码（均在 `workspace/`）：
+
+- `qp_solver.py`、`exp_dinkelbach_ext.py`、`test_qp_solver.py`：求解器、三批实验与数值测试；
+- `fqp_core.py`、`run_*.py`、`verify_*.py`：二元分式 QP 试点的实例生成、精确/启发式内层求解器、认证下界、秩条件与反例审计；
+- 这些脚本由智能体在研究过程中调用，配合 `run_python_script`、`verify_overall`（假设 / 计算 / 逻辑三维验证）、质量门评审与研究日志，形成“设计问题 → 推导 → 实验 → 反例与失败路径 → 验证”的闭环。
 
 ## 参考文献
 

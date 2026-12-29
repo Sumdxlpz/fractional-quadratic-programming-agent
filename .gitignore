@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local OS / editor artifacts
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+~$*
+*.tmp

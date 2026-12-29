@@ -1,0 +1,83 @@
+{
+ "part_a_explicit": {
+  "n": 2,
+  "f_values": {
+   "(-1, -1)": "-1/3",
+   "(-1, 1)": "-1/3",
+   "(1, -1)": "-1/3",
+   "(1, 1)": "-1/3"
+  },
+  "f_star": "-1/3",
+  "gamma_min_for_delta_nonneg": "1/3",
+  "gamma_max_for_Aii_nonpos": "1/10",
+  "exists_gamma": false,
+  "A_shifted_diag_at_gamma_min": [
+   "7/3",
+   "7/3"
+  ],
+  "A_shifted_diag_nonpos": false
+ },
+ "part_a_random": {
+  "n": 4,
+  "instances_with_fstar_negative": 279,
+  "shift_breaks_Aii_nonpos": 278,
+  "fraction": 0.996415770609319,
+  "examples": [
+   {
+    "A_diag": [
+     -2.0,
+     -1.0,
+     -3.0,
+     -2.0
+    ],
+    "B_diag": [
+     3.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "f_star": -4.0,
+    "gamma_min": 4.0
+   },
+   {
+    "A_diag": [
+     1.0,
+     2.0,
+     -3.0,
+     0.0
+    ],
+    "B_diag": [
+     1.0,
+     2.0,
+     2.0,
+     1.0
+    ],
+    "f_star": -8.0,
+    "gamma_min": 8.0
+   },
+   {
+    "A_diag": [
+     -2.0,
+     -2.0,
+     3.0,
+     2.0
+    ],
+    "B_diag": [
+     -1.0,
+     3.0,
+     0.0,
+     1.0
+    ],
+    "f_star": -4.0,
+    "gamma_min": 4.0
+   }
+  ]
+ },
+ "part_b": {
+  "n": 6,
+  "trials": 200,
+  "aaT_is_psd": true,
+  "minus_aaT_trivially_solvable": true,
+  "note": "min_x -(a^T x)^2 = -(sum |a_i|)^2 attained at x = sign(a)"
+ }
+}

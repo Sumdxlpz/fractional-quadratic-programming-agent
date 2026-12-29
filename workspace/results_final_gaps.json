@@ -1,0 +1,160 @@
+{
+ "task1": [
+  {
+   "n": 12,
+   "seed": 1,
+   "f_star": -23.154753924733086,
+   "d_min": 1.0084675085641648,
+   "F_at_fstar": 1.0658141036401503e-14,
+   "L_tri": -6.043678289625561,
+   "status": "optimal",
+   "t_tri": 0.7467820000019856,
+   "involution_sum": -318.4683124457219,
+   "involution_bound": 119.38263084448772,
+   "bound_below_F": false,
+   "certified_gap_lb": 0.0,
+   "gap_tri": 5.9929330774676375,
+   "bound_over_Ltri": -19.75330669890507
+  },
+  {
+   "n": 12,
+   "seed": 2,
+   "f_star": -39.40234906228047,
+   "d_min": 1.001371809081876,
+   "F_at_fstar": -6.394884621840902e-14,
+   "L_tri": -11.768777479469492,
+   "status": "optimal",
+   "t_tri": 0.6991642999928445,
+   "involution_sum": -583.6905165321732,
+   "involution_bound": 117.22332431154754,
+   "bound_below_F": false,
+   "certified_gap_lb": 0.0,
+   "gap_tri": 11.752655080493914,
+   "bound_over_Ltri": -9.96053536707975
+  },
+  {
+   "n": 14,
+   "seed": 1,
+   "f_star": -62.487161470005134,
+   "d_min": 1.002971145943409,
+   "F_at_fstar": -2.842170943040401e-14,
+   "L_tri": -6.808781039531951,
+   "status": "optimal",
+   "t_tri": 1.394728799990844,
+   "involution_sum": -1063.531702904645,
+   "involution_bound": 224.795151448842,
+   "bound_below_F": false,
+   "certified_gap_lb": 0.0,
+   "gap_tri": 6.788611085244645,
+   "bound_over_Ltri": -33.01547665340915
+  },
+  {
+   "n": 14,
+   "seed": 2,
+   "f_star": -49.18362388996753,
+   "d_min": 1.001711418319947,
+   "F_at_fstar": -4.973799150320701e-14,
+   "L_tri": -22.87057191198557,
+   "status": "optimal",
+   "t_tri": 1.2114958000020124,
+   "involution_sum": -778.8256376634706,
+   "involution_bound": 379.30510344010486,
+   "bound_below_F": false,
+   "certified_gap_lb": 0.0,
+   "gap_tri": 22.8314976686037,
+   "bound_over_Ltri": -16.584854322830726
+  }
+ ],
+ "task2": {
+  "n": 12,
+  "seed": 1,
+  "f_star": -6.2622154312259894,
+  "F_at_fstar": -2.3092638912203256e-14,
+  "vertex_value": -1.0658141036401503e-14,
+  "vertex_tri_slack": 0.0,
+  "runs": [
+   {
+    "solver": "CLARABEL",
+    "kw": "{}",
+    "status": "optimal_inaccurate",
+    "L": 1.911571548163238e-06,
+    "excess": 1.9115715712558767e-06,
+    "t": 0.6875978999887593,
+    "eig_min": 1.1972278678440005e-09,
+    "tri_slack": 6.666868168636597e-10
+   },
+   {
+    "solver": "CLARABEL",
+    "kw": "{'tol_gap_abs': 1e-12, 'tol_gap_rel': 1e-12, 'tol_feas': 1e-12}",
+    "status": "optimal_inaccurate",
+    "L": 1.911571548163238e-06,
+    "excess": 1.9115715712558767e-06,
+    "t": 0.6389518000069074,
+    "eig_min": 1.1972278678440005e-09,
+    "tri_slack": 6.666868168636597e-10
+   },
+   {
+    "solver": "SCS",
+    "kw": "{'eps': 1e-09, 'max_iters': 100000}",
+    "status": "optimal",
+    "L": 1.4631824640787272e-09,
+    "excess": 1.4632055567176394e-09,
+    "t": 0.6807930000359192,
+    "eig_min": -6.463923444278903e-11,
+    "tri_slack": -7.294498338694666e-11
+   },
+   {
+    "solver": "SCS",
+    "kw": "{'eps': 1e-10, 'max_iters': 200000}",
+    "status": "optimal",
+    "L": 1.4631824640787272e-09,
+    "excess": 1.4632055567176394e-09,
+    "t": 0.5960100999800488,
+    "eig_min": -6.463923444278903e-11,
+    "tri_slack": -7.294498338694666e-11
+   },
+   {
+    "solver": "SCS",
+    "kw": "{'eps': 1e-11, 'max_iters': 500000}",
+    "status": "optimal",
+    "L": 3.197442310920451e-14,
+    "excess": 5.5067062021407764e-14,
+    "t": 0.631827000004705,
+    "eig_min": -3.0642951660130865e-15,
+    "tri_slack": -3.552713678800501e-15
+   }
+  ]
+ },
+ "task5": {
+  "shift_explicit": {
+   "A_diag": [
+    -1.0,
+    -1.0
+   ],
+   "B_diag": [
+    10.0,
+    10.0
+   ],
+   "alpha": -5.0,
+   "beta": 1.0,
+   "f_star": -0.3333333333333333,
+   "gamma_min": 0.3333333333333333,
+   "gamma_max": 0.1,
+   "feasible_gamma_exists": false,
+   "A_shift_diag": [
+    2.333333333333333,
+    2.333333333333333
+   ],
+   "shift_breaks_diag": true
+  },
+  "shift_random": {
+   "n_tested": 4000,
+   "n_negative_fstar": 4000,
+   "n_violations": 4000
+  },
+  "footnote1": {
+   "aaT_is_psd": true,
+   "minus_aaT_trivially_solvable": true
+  }
+ }
+}

@@ -1235,3 +1235,549 @@ Source refs:
 - `sessions/session-30f7b2b392/turns/round-d8f27e758c73.json.gz`
 - `sessions/session-30f7b2b392/messages.jsonl`
 - `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:46:43Z UTC / rec-7718a817fc87dbe0 / research_note
+
+Title: 续跑任务4清单与约束
+
+本轮读取 references/notes/next_prompt4.md，确定续跑任务 4 的逐项清单与约束。任务按优先级为：(1) F5（rank(A)=rank(B)=2）上三角形加强 SDP 不闭合的理论解释：目前只记录现象（n=12,14 的 F5 实例 gap_tri 只缩小约 2–4 倍、仍为 O(1)–O(10)），需尝试构造保持三角形不等式可行集的矩阵 X 使 aᵀXa 取到很低界，或给出下界族；time-box，做不到写清卡点。(2) optimal_inaccurate 一行的高精度复核：上一轮三角形 SDP 在 n=12,14 的 12 行中有 1 行 CLARABEL 报 optimal_inaccurate（L_tri 略高于 F，在 1e-6 容差内），需用更紧容差或 SCS 重算该行及可能受影响的行，确认 L_tri≤F 是否成立并记录数值。(3) Lemma S 的必要性：Lemma S 是凹情形（D_A−f*D_B⪯0）的充分条件，而 T3 族 9/9 不定却成功；需尝试构造反例说明该条件不必要，或给出更一般判据；time-box。(4) 核实 arXiv:2411.09190 原文：本地已提供全文文本 references/notes/arxiv_2411.09190v1.txt 与 PDF references/notes/arxiv_2411.09190v1.pdf；需阅读并核对论文定理陈述与假设（rank(A)≤r_a、rank(B)≤r_b、A 对角元非正、B 对角元非负；是否假设 δ*≥0；加速 Newton–Dinkelbach 的复杂度与所需子程序），确认它与 F1/F2/F4/F5、符号条件引理、命题 P 的关系，并把核对结论写进报告或 notes 文件。(5) 重启次数与成功率：目前是数值观察，可补充更多实例或给出粗略理论解释（time-box）。约束：只做小规模、可复现实验，实际写代码/运行/读文本并记录；做不到写清原因，不能编造；不改动已通过验证的结论（符号条件引理、Theorem A、命题 P、Q、R）。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-e6f08f1b790a.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:46:43Z UTC / rec-829dbe402de14ccc / research_note
+
+Title: arXiv:2411.09190 原文核对与 F1/F2/F4/F5、符号条件引理、命题 P/Q/R 的关系
+
+本轮读取 references/notes/arxiv_2411.09190v1.txt 全文，核对论文 Meijia Yang, Yong Xia (2024) “A polynomially solvable case of unconstrained (−1,1)-quadratic fractional optimization” 的陈述与假设。论文问题 (P)：min_{x∈{−1,1}ⁿ} (xᵀAx+α)/(xᵀBx+β)，A、B 对称，假设 xᵀBx+β>0 对一切 x 成立，最优值 δ*；WLOG 假设 δ*≥0，通过给目标加 γ>0，即 A→A+γB、α→α+γβ。参数函数 f(δ)=min_x{xᵀAx+α−δ(xᵀBx+β)} 为凹、严格递减、分段线性，f(δ*)=0，这正是本项目 Theorem A 中的 F(λ)。经典 Newton–Dinkelbach 更新 δ_{i+1}=δ_i−f(δ_i)/g_i（g_i∈∂f(δ_i)）；取 g_i=−x_iᵀB̃x_i、B̃=B+(β/n)I 可验证 δ_{i+1}=f(x_i)，与本项目 Dinkelbach 更新 λ_{k+1}=f(x_k) 一致；Lemma 2.1 的 δ_i 单调递减、f(δ_i) 单调递增也与实测 λ_k 非增一致。Algorithm 1（Look-ahead Newton）：δ'=2δ−δ^{(i)} 激进猜测，若 f(δ')<0 且 g'<0 则接受；Lemma 2.4 给出 Bregman 散度 D_f(δ*,δ_i)<½D_f(δ*,δ_{i−2})；Theorem 2.8 给出 O(n² log n) 次迭代（用 Lemma 2.7，Radzik Lemma 2.6 的 n² 维推广）。Theorem 2.9：rank(A)≤r_a、rank(B)≤r_b、A_ii≤0、B_ii≥0、δ̄≥0 ⇒ (A−δ̄B)_ii≤0 且 rank(A−δ̄B)≤r_a+r_b，故内层 QP(δ̄) 由 Ben-Ameur–Neto 的 Proposition 1.1 在 O(n^{r_a+r_b−1} log n) 内解出。Theorem 2.10：A 有 O(log n) 个正对角元、B 有 O(log n) 个负对角元 ⇒ O(n^{r_a+r_b} log n)。Theorem 2.11：在上述 rank 与对角符号条件下 (P) 可在 O(n^{r_a+r_b+1} log² n) 内解出；Theorem 2.12：在 O(log n) 正/负对角元条件下为 O(n^{r_a+r_b+2} log² n)。Footnote 1 明确指出“rank(Q)=1 时 (QP) 多项式可解”不总成立，因为数划分问题（Q=aaᵀ）是 NP-难的。与本项目结果的核对：(1) F1（A=B=aaᵀ）rank 条件满足（r_a=r_b=1），但 A_ii=a_i²>0，违反论文的 A 对角元全非正，故在论文假设之外，不构成反例；这与 Footnote 1 及本项目命题 P（rank-1 PSD 的 Shor 松弛精确 ⇔ a 有主导坐标）一致。(2) F2（A=−aaᵀ, B=aaᵀ）满足论文全部假设（r_a=r_b=1、A_ii=−a_i²≤0、B_ii=a_i²≥0）；本项目实测为易解：sign_a_optimal=True、ones_optimal=True、L(f*)≈0（Shor 精确），与论文结论一致；F2 的 δ*<0 需按论文 WLOG 平移，取 γ∈[max_x f_abs,1] 可使 A'=(γ−1)aaᵀ 的对角元仍 ≤0，故 F2 确实落在论文框架内。(3) F4（仅对角符号、满秩）对角符号满足但 rank(A)=rank(B)=n，不满足固定 r_a、r_b，在假设之外。(4) F5（rank(A)=rank(B)=2）中 A=U diag(1,−1)Uᵀ 的对角元 u_{i1}²−u_{i2}² 有正有负，违反 A_ii≤0，在假设之外；这为任务 1 的 F5 三角形 SDP 不闭合现象提供了间接解释。(5) 本项目已通过 intermediate 验证的符号条件引理使用非对角符号条件（A_ij≤0、B_ij≥0），与论文的对角符号条件不同，二者不冲突。(6) 命题 R（final 已通过）说明在满足论文全部假设的 T1 族上“枚举 zonotope 顶点”这一朴素内层重构会漏掉内层极小点（gap 100）；这不是对论文的反例，因为论文内层使用 Ben-Ameur–Neto 递归算法而非顶点枚举。(7) 命题 Q（final 已通过）的 a=ones、n 奇实例是 rank-1 PSD 且 A_ii>0，同样在论文假设之外。两处文本观察（仅阅读所得，未形式验证，不作为结论）：论文 WLOG 平移 A→A+γB 后 A'_ii=A_ii+γB_ii；若 B_ii>0 且 γ>0，A'_ii≤0 未必保持，论文未显式说明该假设需对平移后矩阵成立；Footnote 1 写“rank(Q)=1, Q⪯0, (QP) is NP-hard ... Q=aaᵀ”，但 aaᵀ 是 PSD 而非 NSD，此处符号应为 Q⪰0（笔误）。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-e6f08f1b790a.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:46:43Z UTC / rec-361e3a83e77be4cb / research_note
+
+Title: results_tri_n1214.json 复核：optimal_inaccurate 为3行且仅1行越界
+
+本轮读取 workspace/results_tri_n1214.json，复核三角形加强 SDP 在 n=12,14 的 12 行结果并修正旧记录。汇总：n_rows=12，n_with_both=12，n_tri_closes=8，n_tri_valid=11，max_gap_shor=38.58950500974473，max_gap_tri=22.8314976686037，mean_ratio_gap=0.14256165758482597，mean_time_ratio=76.49421688299918。关键修正：status_tri="optimal_inaccurate" 的行不是 1 行而是 3 行，全部在 F4 族：(a) F4 n=12 s=1：L_tri=1.911571548163238e−06，F_at_fstar=−2.3092638912203256e−14，tri_valid=false（唯一真正越界行，L_tri 高于 F 约 1.9e−6）；(b) F4 n=14 s=1：L_tri=6.166201442781016e−07，F_at_fstar=−6.217248937900877e−15，tri_valid=true；(c) F4 n=14 s=2：L_tri=3.360841849264773e−07，F_at_fstar=−1.7763568394002505e−15，tri_valid=true。其余 9 行 status_tri="optimal"。用 SCS（eps=1e−9）或更紧容差重算这 3 行的工作尚未执行。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-e6f08f1b790a.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:46:43Z UTC / rec-c794dc2df6ab4b03 / research_note
+
+Title: run_f5_explain.py 已写未运行：F5 三角形 SDP 不闭合探针
+
+为任务 1（F5 上三角形加强 SDP 不闭合的理论解释）写入 workspace/run_f5_explain.py（5721 字节），但本轮未运行，因此没有 workspace/results_f5_explain.json 或任何新数据。脚本含三部分探针：(A) 检查最优 X_tri 的特征值、秩、非对角散布、是否为割矩阵（rank_tri==1）；(B) 测试显式族 X(t)=(1−t)I+tJ，t∈[−1/(n−1),1]，对 n≥4 落在度量多胞体 MET_n 内（见命题 Q），其目标值 tr(MX(t))=(1−t)tr(M)+t·1ᵀM1 关于 t 仿射，故在区间上的最小值为 min{1ᵀM1, (n·tr(M)−1ᵀM1)/(n−1)}，并与 L_tri 比较；(C) 在三角形不等式之上再加支撑 5 的超度量（五边形）不等式（n=12 only），检查间隙是否闭合。脚本对 n=12,14、seeds 1,2 的 F5 实例运行，输出 results_f5_explain.json。当前仅有来自任务 4 的间接解释：F5 违反论文的 A_ii≤0，本就不在 arXiv:2411.09190 的可解类内。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-e6f08f1b790a.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:46:43Z UTC / rec-5cae3d7b2f9a7f77 / research_note
+
+Title: 本轮执行状态与剩余未做项
+
+本轮执行状态与剩余未做项。已读取 references/notes/next_prompt4.md、references/notes/arxiv_2411.09190v1.txt、workspace/run_rank_cond.py、workspace/run_tri_n1214.py、workspace/results_tri_n1214.json、workspace/run_restarts_nested.py、workspace/fqp_core.py、workspace/run_lowrank_sim.py，并列出 references/notes 与 workspace 目录。运行 workspace/check_env.py（returncode 0）：Python 3.11.9、numpy 2.4.6、scipy 1.17.1、cvxpy 1.9.4、sympy 缺失（ModuleNotFoundError: No module named 'sympy'）、cvxpy 求解器 ['CLARABEL','SCS','SCIPY','HIGHS','OSQP']，环境与之前一致。本轮未运行新的数值实验（除 check_env），未产生任务 1/2/3/5 的新数据，未调用 verify_overall；已通过验证的结果保持不变：符号条件引理（intermediate scope，删除冗余对称假设后 assumption/computation/logic 三维通过）、Theorem A 认证括号定理（final scope 已通过，overall_verdict=correct，repair_targets=[]）、命题 P 秩一 PSD Shor 精确性二分（final scope 已通过）、命题 Q 三角形不等式不能闭合秩一 PSD 实例认证间隙（final scope 已通过）、命题 R 低秩分式二次规划 zonotope 顶点枚举的凹情形充分性与反例（final scope 已通过）。剩余未做项：(1) 运行 python workspace/run_f5_explain.py，读取 results_f5_explain.json，检查 X_tri 结构、均匀族 X(t) 是否匹配 L_tri、超度量不等式是否闭合 F5 间隙；(2) 用 SCS（eps=1e−9）或更紧容差重算 F4 的 3 行 optimal_inaccurate（尤其 F4 n=12 s=1 的 L_tri=1.9116e−06 > F）；(3) 构造 Lemma S 必要性的反例或给出更一般判据（已知 T3 族 9/9 不定却成功）；(4) 重启次数与成功率的更多实例或粗略理论解释（已有 results_restarts_nested.json：嵌套重启成功率按构造单调，ls2 比 ls1 省重启，耗时约 0.025/0.055 ms 每次重启）；(5) 把任务 4 的 arXiv:2411.09190 核对结论写入 references/notes 或报告 notes 文件（本轮只在响应中给出，未落盘）；研究模式下 memory/research_log.md 与 memory/research_log.jsonl 由 Moonshine 侧写入。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-e6f08f1b790a.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:49:44Z UTC / rec-afc1e3cd678d31a2 / research_note
+
+Title: F5 三角形加强 SDP 不闭合探针：X_tri 为高秩分数解，超度量不等式仅缩小 40–48%
+
+F5（rank(A)=rank(B)=2）上三角形加强 SDP 不闭合认证间隙的结构探针已实际运行：workspace/run_f5_explain.py（returncode 0，输出 workspace/results_f5_explain.json），对 n=12,14、seeds 1,2 的 4 个 F5 实例（gen_f5：A=U diag(1,−1)Uᵀ，B=VVᵀ，α=0，β=max(1,−min_x xᵀBx+1)）在 λ=f* 处求解三角形加强 SDP 并检查最优解结构。Part A 结果：n=12 s=1 得 f*=−23.154754、d_min=1.008468、F(f*)=1.066e−14、L_tri=−6.043678、gap_tri=5.992933、rank(X_tri)=9、eig_min=−2.74e−11、eig_max=9.567、offdiag_spread=1.896、is_cut=False、t=0.652s；n=12 s=2 得 f*=−39.402349、d_min=1.001372、L_tri=−11.768777、gap_tri=11.752655、rank=10、offdiag_spread=1.846、t=0.688s；n=14 s=1 得 f*=−62.487161、d_min=1.002971、L_tri=−6.808781、gap_tri=6.788611、rank=11、offdiag_spread=1.990、t=1.218s；n=14 s=2 得 f*=−49.183624、d_min=1.001711、L_tri=−22.870572、gap_tri=22.831498、rank=9、offdiag_spread=1.975、t=1.280s。四例 status 均为 optimal，X_tri 均为真正的分数解（秩 9–11，非割矩阵，非对角元散布约 1.85–1.99，铺满 [−1,1]），不是任何 ±1 点的凸组合。Part C 在三角形不等式之上再加支撑 5 的超度量（五边形）不等式（n=12）：s=1 得 L_hyp=−3.580835、gap_hyp=3.550769、status=optimal、t=23.43s；s=2 得 L_hyp=−6.153643、gap_hyp=6.145213、status=optimal、t=23.29s。观察（非定理）：超度量不等式把 F5 的认证间隙缩小约 40–48%，但仍为 O(1) 不闭合，代价约 35 倍时间；结合此前 arXiv:2411.09190 原文核对（F5 的 A=U diag(1,−1)Uᵀ 对角元 u_{i1}²−u_{i2}² 有正有负，违反论文 A_ii≤0，本就不在可解类内），F5 间隙不闭合是结构性的。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-f72924f3436e.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:49:44Z UTC / rec-230b590ac971899b / failed_path
+
+Title: 失败路径：均匀族 X(t)=(1−t)I+tJ 不能解释 F5 的三角形 SDP 最优解
+
+失败路径：用均匀族 X(t)=(1−t)I+tJ（t∈[−1/(n−1),1]，n≥4 时落在度量多胞体 MET_n 内）解释 F5 上三角形加强 SDP 不闭合的假设被证伪。目标：检验 F5 的最优 X_tri 是否由该显式族给出（该族目标值 tr(MX(t))=(1−t)tr(M)+t·1ᵀM1 关于 t 仿射，区间上最小值为 min{1ᵀM1, (n·tr(M)−1ᵀM1)/(n−1)}）。实测（workspace/run_f5_explain.py Part B，输出 workspace/results_f5_explain.json）：n=12 s=1 得 trM=510.924、1ᵀM1=438.298、uniform_val_lo=517.526、uniform_min=+438.298，而 L_tri=−6.043678；n=12 s=2 得 uniform_min=+431.505 vs L_tri=−11.768777；n=14 s=1 得 uniform_min=+891.309 vs L_tri=−6.808781；n=14 s=2 得 uniform_min=+1250.524 vs L_tri=−22.870572。四例 uniform_matches_tri 均为 False（4/4）。即均匀族在 F5 上给出巨大正值，与最优解（负值）毫无关系，该解释作废。教训：F5 的分数最优解不是均匀族，需要从 X_tri 的实际结构（高秩、非对角散布约 1.85–1.99）出发解释。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-f72924f3436e.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:49:44Z UTC / rec-8700539faf056497 / failed_path
+
+Title: 失败路径：支撑 5 超度量不等式不闭合 F5 认证间隙（仅缩小 40–48%，耗时 35 倍）
+
+失败路径：在三角形不等式之上再加支撑 5 的超度量（五边形）不等式仍不能闭合 F5 的认证间隙。方法：workspace/run_f5_explain.py Part C 对 n=12、seeds 1,2 的 F5 实例加入全部支撑 5 超度量不等式（b∈{+1,−1}⁵、Σb=1，约束 Σ_{a<c} b_a b_c X_{S_a,S_c} ≥ −2），用 CLARABEL 求解。结果：s=1 得 L_hyp=−3.580835（原 L_tri=−6.043678），gap 从 5.992933 降到 3.550769；s=2 得 L_hyp=−6.153643（原 −11.768777），gap 从 11.752655 降到 6.145213；两例 status=optimal，耗时 23.43s 与 23.29s（原三角形 SDP 约 0.65–0.69s，约 35 倍）。结论：超度量不等式只把间隙缩小约 40–48%，仍为 O(1)，不闭合；代价高。结合 F5 违反 arXiv:2411.09190 的 A_ii≤0 假设，该障碍是结构性的，不是再加几条有效不等式能解决。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-f72924f3436e.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:49:44Z UTC / rec-026a159dca5b7b3a / verification
+
+Title: 数值复核：3 行 optimal_inaccurate 为 CLARABEL 精度伪影，SCS 后越界降至 ≤1.5e−9
+
+数值复核：对 workspace/results_tri_n1214.json 中 status_tri="optimal_inaccurate" 的行做高精度重算（workspace/run_scs_recheck.py，returncode 0，输出 workspace/results_scs_recheck.json）。先修正旧记录：optimal_inaccurate 的行是 3 行（全部在 F4 族），不是 1 行，即 F4 n=12 s=1、F4 n=14 s=1、F4 n=14 s=2。对每行用三种设置重算三角形加强 SDP 的 L_tri 并与穷举 F(f*) 比较：(1) F4 n=12 s=1：CLARABEL 默认 L_tri=+1.911571548e−06（optimal_inaccurate，excess=+1.912e−06）；CLARABEL 收紧容差（tol_gap_abs=tol_gap_rel=tol_feas=1e−12）给出完全相同值 +1.911571548e−06（仍 optimal_inaccurate）；SCS（eps=1e−9, max_iters=200000）得 L_tri=+1.463182464e−09（optimal，excess=+1.463e−09）。(2) F4 n=14 s=1：CLARABEL 默认与收紧均为 +6.166201443e−07（optimal_inaccurate）；SCS 得 +1.908695424e−12（optimal）。(3) F4 n=14 s=2：CLARABEL 默认与收紧均为 +3.360841849e−07（optimal_inaccurate）；SCS 得 −2.842170943e−14（optimal）。汇总：all_scs_valid=True，max_excess_scs=1.4632055567176394e−09，max_excess_clarabel_default=1.9115715712558767e−06。判定：三行越界确认是 CLARABEL 在该问题上的固有精度伪影（收紧容差无效，数值完全相同），换 SCS 后越界量从 ~1e−6 降到 ≤1.5e−9；但严格地说 SCS 在 F4 n=12 s=1 上仍给出 L_tri=F+1.46e−9（略高于真值），仅在 1e−6 容差内 tri_valid=True，故不能声称 L_tri≤F 已精确数值确认。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-f72924f3436e.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:49:44Z UTC / rec-c1850f5c43a35df5 / research_note
+
+Title: 本轮执行状态：任务 1、2 完成，任务 3、5 未做，无新验证
+
+本轮执行状态与剩余未做项。已读取 workspace/run_f5_explain.py、workspace/run_tri_n1214.py、workspace/results_f5_explain.json、workspace/check_zonotope_ce_exact.py、workspace/run_restarts_nested.py，并列出 workspace 目录。本轮实际运行两个脚本：workspace/run_f5_explain.py（returncode 0，输出 results_f5_explain.json）与 workspace/run_scs_recheck.py（returncode 0，输出 results_scs_recheck.json，新写入脚本 3842 字节）。本轮没有新定理或新证明，未调用 verify_overall；已通过验证的结果保持不变：符号条件引理（intermediate scope）、Theorem A 认证括号定理（final scope，correct）、命题 P 秩一 PSD Shor 精确性二分（final scope，correct）、命题 Q 三角形不等式不能闭合秩一 PSD 实例认证间隙（final scope，correct）、命题 R 低秩分式二次规划 zonotope 顶点枚举的凹情形充分性与反例（final scope，correct）。未做项：(1) 任务 3（Lemma S 必要性）：未构造反例、未给更一般判据，已知线索仅为 T3 族 9/9 不定却成功（results_lowrank_diag.json）；(2) 任务 5（重启成功率的更多实例或粗略理论解释）：未做，已有数据为 results_restarts_nested.json（嵌套重启成功率按构造单调，ls2 比 ls1 省重启，耗时约 0.025/0.055 ms 每次重启）；(3) 任务 4 的 arXiv:2411.09190 原文核对结论（Theorem 2.9/2.11、Footnote 1、WLOG 平移后对角符号隐患、Footnote 1 的 Q⪯0 笔误）仍未写入 references/notes 或报告 notes 文件；(4) memory/research_log.md 与 research_log.jsonl 的最终写入需 Moonshine 侧完成。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-f72924f3436e.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:52:49Z UTC / rec-277ddf4d2fb67724 / counterexample
+
+Title: 反例：Lemma S 的凹性假设 Q⪯0 不必要（n=3 精确有理数实例）
+
+反例：Lemma S（命题 R Part I）的凹性假设 Q⪯0 不是必要的。取 n=3，M=[[1,1,0],[1,1,1]]，D_A=diag(1,−1)，D_B=diag(1,0)，α=0，β=1，A=MᵀD_A M，B=MᵀD_B M。workspace/verify_lemma_s_necessity.py Part A（returncode 0，输出 workspace/results_lemma_s_necessity.json）用 fractions.Fraction 精确计算得：rank(A)=2，rank(B)=1，A_ii≤0，B_ii≥0，den(x)>0 对一切 x∈{−1,1}³；f*=−1；Q=D_A−f*D_B=diag(2,−1) 不定；Y={Mx} 有 6 个点，Z=conv(Y) 的顶点集 V(Z)={(−2,−3),(2,1),(2,3),(−2,−1)}；g_exact=min_x G_{f*}(x)=0，g_vertex=min_{v∈V(Z)}G_{f*}(v)=0，enumeration_exact=True。即 Q 不定但顶点枚举仍精确，故 Q⪯0 不是顶点枚举精确的必要条件。附带观察：q(y)=yᵀQy 在 Z 上的连续最小值为 −2，取在边 (−2,−3)–(2,1) 的内部点 (−1,−2)，不在顶点（顶点上最小值为 −1）；但离散极小点仍落在顶点像上，说明“连续极小在顶点”既非必要也不等价于“离散极小在顶点”。Part B 随机扫描（n=4，d=2，A_ii≤0，B_ii≥0，364 个实例）：Q 不定 364/364，其中顶点枚举精确 293/364（80.5%），Q 负半定 0 个，进一步支持必要性不成立。范围：精确有理数与数值观察，未调用 verify_overall；只反驳必要性，不改变 Lemma S 的充分性结论。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-4c2ba347d6de.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:52:49Z UTC / rec-ce764c0c76e61db3 / failed_path
+
+Title: 失败路径：用凸包顶点数不变判定点是否在 Z 内导致 min_Z q 误判
+
+失败路径：verify_lemma_s_necessity.py 第一版 Part A 用“加入新点后凸包顶点数不变”判定点 y 是否在 Z=conv(V) 内（len(hull2d(V+[y]))==len(V)）。当新点替换掉一个顶点时顶点数不变，该判定会把 Z 外的点误判为在 Z 内，导致 min_Z q 被错误算成 −8、位置 (−2,−4)（该点在 Z 外）。修正为精确半平面判定 inside_convex_ccw（对 CCW 顶点逐边检查 cross≥0），并在每条边上精确求解一维二次函数的最小值（含端点与内部驻点），重跑后得到正确结果 min_Z q=−2，位置 (−1,−2)，where=edge-interior。教训：凸包成员判定必须用精确半平面/线性不等式，不能用顶点计数是否变化。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-4c2ba347d6de.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:52:49Z UTC / rec-014b8f58371c1afd / research_note
+
+Title: 重启成功率定量理论：吸引域比例 p1 精确枚举与 p(R)=1−(1−p1)^R 预测
+
+重启成功率的定量理论（workspace/run_restart_theory.py，returncode 0，输出 workspace/results_restart_theory.json）。理论：局部搜索从全局极小点出发必返回该点（无改进翻转），故全局极小点的吸引域至少含该点，R 次独立均匀重启的成功率满足严格但指数级弱的界 p(R)≥1−(1−2^{−n})^R；更精确的可计算预测是枚举全部 2^n 个起点运行局部搜索，令 p1 为到达全局最小值的起点比例，则当谱起点失败时 p(R)=1−(1−p1)^R（谱起点成功时 p=1）。精确枚举结果：H1（n=10，seed 22，f*=−2.179074）ls1 谱起点失败，吸引域 206/1024，p1=0.201172，5 个不同局部极小值；ls2 谱起点成功，吸引域 624/1024，p1=0.609375，3 个局部极小值。H2（n=12，seed 11，f*=−12.628207）ls1 失败，938/4096，p1=0.229004，7 个；ls2 失败，2492/4096，p1=0.608398，2 个。H3（n=12，seed 22，f*=−6.422050）ls1 失败，1728/4096，p1=0.421875，7 个；ls2 失败，1928/4096，p1=0.470703，3 个。与 results_restarts_nested.json 的嵌套重启观测（20 trials）比较：max|predicted−observed|=0.1916，mean=0.0250；最大偏差在 H2 ls2 R=1（预测 0.6084，观测 0.8000，20 trials 二项标准差约 0.11，属抽样噪声范围）。典型行：H1 ls1 R=1 预测 0.2012/观测 0.3000，R=5 0.6747/0.8000，R=10 0.8942/0.9500，R=40 0.9999/1.0000。结论（数值观察）：重启成功率由吸引域比例 p1 决定，p(R)=1−(1−p1)^R 与观测在抽样噪声内一致；ls2 把 p1 从 0.20–0.42 提高到 0.47–0.61 并减少局部极小值个数（5–7→2–3），解释了此前“ls2 更省重启”的观察。未调用 verify_overall。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-4c2ba347d6de.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:52:49Z UTC / rec-ae70c4f6ab13c669 / research_note
+
+Title: 候选命题 S 与验证状态（未提交 verify_overall）
+
+候选命题 S（本轮提出，尚未提交 verify_overall，不得作为已验证结论引用）：(i) 存在 n=3、d=2 的实例 M=[[1,1,0],[1,1,1]]，D_A=diag(1,−1)，D_B=diag(1,0)，α=0，β=1，满足 rank(A)=2、rank(B)=1、A_ii≤0、B_ii≥0、den>0，其 Q=D_A−f*D_B=diag(2,−1) 不定，但 min_x G_{f*}(x)=min_{v∈V(Z)}G_{f*}(v)=0；且 q(y)=yᵀQy 在 Z 上的连续最小值 −2 取于边内部 (−1,−2)，不在顶点。故命题 R Part I 的凹性假设 Q⪯0 不必要。(ii) 对任意实例与任意局部搜索算子，若 p1 为吸引域比例（枚举全部 2^n 起点得到），则 R 次独立均匀重启的成功率恰为 1−(1−p1)^R（谱起点失败时）。验证状态：本轮未调用 verify_overall；命题 S 目前只有精确有理数计算（verify_lemma_s_necessity.py）与数值扫描/吸引域枚举（run_restart_theory.py）支撑。已通过验证的结果保持不变：符号条件引理（intermediate scope）、Theorem A 认证括号定理（final）、命题 P（final）、命题 Q（final）、命题 R（final）。本轮新增落盘：workspace/verify_lemma_s_necessity.py、workspace/run_restart_theory.py、workspace/results_lemma_s_necessity.json、workspace/results_restart_theory.json。剩余未做项：把 arXiv:2411.09190 原文核对结论写入 references/notes 或报告 notes；提交命题 S 的 verify_overall(scope="final")；memory/research_log.md 与 research_log.jsonl 的最终写入需 Moonshine 侧完成。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-4c2ba347d6de.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:55:04Z UTC / rec-3bd8f78ed73c5859 / verification
+
+Title: 最终验证通过：命题 S 三维全部 correct
+
+最终验证通过：命题 S（两部分）提交 verify_overall(scope="final")，结果 passed=true，overall_verdict=correct，reviewed_at=2026-12-28T20:54:34Z，repair_targets=[]。三维评审全部通过：assumption 维度（assumption-usage-reviewer，confidence 0.95，error_count=0）确认两部分的所有实质条件均被使用或验证——具体矩阵与参数用于计算，den>0、A_ii≤0、B_ii≥0、Q 不定用于非必要性推论，Part (ii) 使用确定性、均匀性、独立性、S* 非空与贪心停止条件；computation 维度（calculation-consistency-reviewer，confidence 0.99，error_count=0）确认全部算术、矩阵乘积、秩、对角符号、分母界、函数值、凸包顶点检查、边上与内部二次极小化、顶点值以及概率/局部搜索计算一致正确；logic 维度（logical-chain-reviewer，confidence 0.99，error_count=0）确认秩与对角符号、f*=−1 的枚举、Q 不定、凸包顶点集、G 与 q 的极小值、由不定 Q 与两最小值相等推出非必要性，以及 Part (ii) 的独立概率公式与 S*⊆{x:LS(x)∈S*} 均逻辑有效。无错误、无修复目标。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-48cbba3467cf.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:55:04Z UTC / rec-6d9819319cef6c43 / project_result
+
+Title: 项目最终结果：命题 S 凹性假设非必要性与重启成功率公式（最终验证通过）
+
+项目最终结果命题 S（两部分）已通过 verify_overall(scope="final")（2026-12-28T20:54:34Z，passed=true，overall_verdict=correct，assumption 0.95 / computation 0.99 / logic 0.99 三维全部 correct，repair_targets=[]）。
+
+【Part (i) 设定】n=3，d=2，M=[[1,1,0],[1,1,1]]∈ℝ^{2×3}（行 m₁=(1,1,0)、m₂=(1,1,1)），D_A=diag(1,−1)，D_B=diag(1,0)，α=0，β=1，A=MᵀD_A M，B=MᵀD_B M。对 x∈{−1,1}³ 记 num(x)=xᵀAx+α，den(x)=xᵀBx+β，f(x)=num/den，f*=min_x f(x)，G_λ(x)=num(x)−λ·den(x)；Y={Mx}，Z=conv(Y)，V(Z) 为顶点集，Q=D_A−f*D_B∈ℝ^{2×2}，q(y)=yᵀQy。
+
+【Part (i) 结论】(a) rank(A)=2，rank(B)=1；A=[[0,0,−1],[0,0,−1],[−1,−1,−1]] 故 A_ii≤0；B=[[1,1,0],[1,1,0],[0,0,0]] 故 B_ii≥0；den(x)=(x₁+x₂)²+1≥1。(b) f*=−1。(c) Q=diag(2,−1) 不定（e₁ᵀQe₁=2>0>−1=e₂ᵀQe₂）。(d) V(Z)={(2,1),(2,3),(−2,−1),(−2,−3)}。(e) min_x G_{f*}(x)=0 且 min{G_{f*}(x):Mx∈V(Z)}=0。(f) min_{y∈Z}q(y)=−2，恰在 y=(−1,−2) 与 y=(1,2) 取到，二者均位于 Z 的边相对内部、均非顶点；min_{v∈V(Z)}q(v)=−1。推论：在命题 R Part I 的设定下，假设 D′_A−f′*D′_B⪯0 是结论 min_x G′_{f′*}(x)=min{G′_{f′*}(x):M′x∈V(Z′)} 的充分但非必要条件。
+
+【Part (ii) 结论】设 n≥1，f:{−1,1}ⁿ→ℝ 的极小点集 S*=argmin f 非空，LS:{−1,1}ⁿ→{−1,1}ⁿ 为任意确定性映射，p₁=|{x:LS(x)∈S*}|/2ⁿ。若 x⁽¹⁾,…,x⁽ᴿ⁾ 为 {−1,1}ⁿ 上 i.i.d. 均匀随机点，则 P(∃k≤R:LS(x⁽ᵏ⁾)∈S*)=1−(1−p₁)^R。若 LS 为贪心局部搜索（只向严格更优邻点移动、无改进即停），则对每个 x*∈S* 有 LS(x*)=x*，故 p₁≥|S*|/2ⁿ>0。
+
+【证明要点】Part (i)：(a) M 行满秩、D_A 非奇异给出 rank(A)=2，D_B=diag(1,0) 给出 B=m₁m₁ᵀ、rank(B)=1；直接相乘得 A、B 与对角符号；den=(x₁+x₂)²+1。(b) 令 a=x₁+x₂∈{−2,0,2}、b=a+x₃，则 f=(a²−b²)/(a²+1)；a=0 时 f=−1，a=±2 时 b²=9 给 f=−1、b²=1 给 f=3/5，故 f*=−1。(c) Q=diag(1,−1)+diag(1,0)=diag(2,−1)。(d) Y={(2,1),(2,3),(−2,−1),(−2,−3),(0,1),(0,−1)}；四边形 p₁=(2,1),p₂=(2,3),p₃=(−2,−1),p₄=(−2,−3) 的连续叉积均为 8>0 故凸，且 (0,1)=½p₂+½p₃、(0,−1)=½p₁+½p₄ 在边上，故 Z=conv{p₁,p₂,p₃,p₄}、V(Z)={p₁,p₂,p₃,p₄}。(e) G_{f*}(x)=num+den=2a²−b²+1，在 Y 上取值 8,0,8,0,0,0，故 min_x G_{f*}=0；V(Z) 的原像 (1,1,−1),(1,1,1),(−1,−1,1),(−1,−1,−1) 的 G_{f*} 值为 8,0,8,0，故顶点受限最小值亦为 0。(f) q=2y₁²−y₂²；边 [p₁,p₄] 上 q=7−24t+16t² 在 t=3/4 取 −2（y=(−1,−2)），边 [p₂,p₃] 上 q=−1−8t+16t² 在 t=1/4 取 −2（y=(1,2)），边 [p₁,p₂] 与 [p₃,p₄] 上 q=8−s²≥−1，内部唯一驻点 y=0 处 q=0；顶点值 q(p₁)=7,q(p₂)=−1,q(p₃)=7,q(p₄)=−1，故 min_{V(Z)}q=−1。Part (ii)：独立同分布给出 P(无一次成功)=(1−p₁)^R；贪心局部搜索在全局极小点无严格改进邻点故停在该点，S*⊆{x:LS(x)∈S*}。
+
+【支撑证据】workspace/verify_lemma_s_necessity.py（fractions.Fraction 精确有理数，输出 workspace/results_lemma_s_necessity.json）确认 (a)–(f) 全部成立；随机扫描 n=4、d=2、A_ii≤0、B_ii≥0 的 364 个实例中 Q 不定 364/364、顶点枚举精确 293/364（80.5%）。workspace/run_restart_theory.py（输出 workspace/results_restart_theory.json）用 2ⁿ 穷举计算 p₁，与 20-trial 嵌套重启观测比较 max|predicted−observed|=0.1916、mean=0.0250（抽样噪声内）。
+
+【范围限制】Part (i) 仅反驳命题 R Part I 凹性假设的必要性，不改变其充分性；Part (ii) 是纯概率恒等式，p₁ 需 2ⁿ 穷举或估计。已写入 workspace/theorem_S_final.md（2616 字节）。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-48cbba3467cf.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:55:04Z UTC / rec-aee101939a4e87ee / counterexample
+
+Title: 反例：命题 R Part I 的凹性假设 Q⪯0 不必要（n=3 精确实例）
+
+反例（精确有理数，n=3）反驳命题 R Part I 中凹性假设 Q⪯0 的必要性。取 n=3，d=2，M=[[1,1,0],[1,1,1]]（行 m₁=(1,1,0)、m₂=(1,1,1)），D_A=diag(1,−1)，D_B=diag(1,0)，α=0，β=1，A=MᵀD_A M，B=MᵀD_B M。则：rank(A)=2、rank(B)=1；A=[[0,0,−1],[0,0,−1],[−1,−1,−1]] 故 A_ii≤0；B=[[1,1,0],[1,1,0],[0,0,0]] 故 B_ii≥0；den(x)=(x₁+x₂)²+1≥1。f*=−1（令 a=x₁+x₂、b=a+x₃，f=(a²−b²)/(a²+1)）。Q=D_A−f*D_B=diag(2,−1) 不定（e₁ᵀQe₁=2>0>−1=e₂ᵀQe₂）。Y={Mx}={(2,1),(2,3),(−2,−1),(−2,−3),(0,1),(0,−1)}，Z=conv(Y)，V(Z)={(2,1),(2,3),(−2,−1),(−2,−3)}。G_{f*}(x)=2a²−b²+1 在 Y 上取值 8,0,8,0,0,0，故 min_x G_{f*}(x)=0 且 min{G_{f*}(x):Mx∈V(Z)}=0，即顶点枚举仍精确。进一步 q(y)=2y₁²−y₂² 在 Z 上的连续最小值为 −2，恰在 (−1,−2)（边 [p₁,p₄] 上 t=3/4）与 (1,2)（边 [p₂,p₃] 上 t=1/4）取到，二者均在边相对内部、均非顶点；顶点上最小值为 −1。结论：Q 不定但顶点枚举精确，故 D′_A−f′*D′_B⪯0 是命题 R Part I 结论的充分而非必要条件。范围：精确有理数反例，n=3；不改变命题 R Part I 的充分性结论。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-48cbba3467cf.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:55:04Z UTC / rec-e89739a74bc0a6e1 / verified_conclusion
+
+Title: 重启成功率公式 P(∃k≤R:LS(x⁽ᵏ⁾)∈S*)=1−(1−p₁)^R（已验证）
+
+重启成功率精确公式（作为命题 S Part (ii) 已通过 verify_overall(scope="final")，2026-12-28T20:54:34Z，overall_verdict=correct）。
+
+【陈述】设 n≥1，f:{−1,1}ⁿ→ℝ 为任意函数且极小点集 S*=argmin_{x∈{−1,1}ⁿ} f(x) 非空，LS:{−1,1}ⁿ→{−1,1}ⁿ 为任意确定性映射，定义 p₁:=|{x∈{−1,1}ⁿ:LS(x)∈S*}|/2ⁿ。若 x⁽¹⁾,…,x⁽ᴿ⁾ 为 {−1,1}ⁿ 上 i.i.d. 均匀随机点，则 P(∃k≤R:LS(x⁽ᵏ⁾)∈S*)=1−(1−p₁)^R。若 LS 为贪心局部搜索（反复移动到 f 值严格更小的邻点，无此类邻点时停止），则对每个 x*∈S* 有 LS(x*)=x*，从而 p₁≥|S*|/2ⁿ>0。
+
+【证明】各次重启独立，事件 {LS(x⁽ᵏ⁾)∉S*} 相互独立且概率均为 1−p₁，故 P(全部失败)=(1−p₁)^R，取补得公式。对贪心局部搜索：x* 为全局极小点，故不存在邻点 y 使 f(y)<f(x*)，停止条件在 x* 成立，LS(x*)=x*；于是 S*⊆{x:LS(x)∈S*}，得 p₁≥|S*|/2ⁿ>0。
+
+【验证证据】随命题 S 通过 verify_overall(scope="final")（assumption 0.95 / computation 0.99 / logic 0.99 均 correct，repair_targets=[]）。数值支撑：workspace/run_restart_theory.py（输出 workspace/results_restart_theory.json）用 2ⁿ 穷举计算 p₁，与 20-trial 嵌套重启观测比较 max|predicted−observed|=0.1916、mean=0.0250（抽样噪声内）。
+
+【范围限制】公式对任意确定性 LS 成立；p₁ 一般需 2ⁿ 穷举或估计，非多项式可算。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-48cbba3467cf.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T20:55:04Z UTC / rec-c13876eeadbb58ce / research_note
+
+Title: 本轮文件写入（theorem_S_final.md）与剩余未做项
+
+本轮文件写入与剩余未做项。已写入 workspace/theorem_S_final.md（2616 字节），内容含命题 S 的最终陈述（Part (i) 设定与 (a)–(f)、非必要性推论；Part (ii) 重启成功率公式与贪心局部搜索的 p₁ 下界）、验证时间与三维置信度（2026-12-28T20:54:34Z，assumption 0.95 / computation 0.99 / logic 0.99，repair_targets=[]）、数值支撑摘要（verify_lemma_s_necessity.py 精确有理数确认与 364 实例扫描 293/364；run_restart_theory.py 的 max 偏差 0.1916、mean 0.0250）。研究模式下 memory/research_log.md 与 memory/research_log.jsonl 由 Moonshine 侧写入，本轮未直接写入。剩余未做项：把 arXiv:2411.09190 原文核对结论写入 references/notes 或报告 notes 文件（仍未落盘）；本轮无其他新实验。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-48cbba3467cf.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:54:53Z UTC / rec-a1a093a965d2aa7d / research_note
+
+Title: 续跑任务5清单与本轮执行状态
+
+本轮读取 references/notes/next_prompt5.md，确定续跑任务 5 的六项清单：(1) F5（rank(A)=rank(B)=2）上三角形加强 SDP 不闭合的严格解释（time-box）；(2) F4 n=12 s=1 的 1.46e−9 越界高精度复核；(3) 更一般的顶点枚举精确判据（time-box）；(4) n=14 或 n=16 的 p1 抽样估计并与命题 S Part (ii) 公式比较（time-box）；(5) arXiv:2411.09190 两处文本观察的形式验证（WLOG 平移 A→A+γB 后 A'_ii≤0 是否保持；Footnote 1 的 Q⪯0 笔误）；(6) 整理入库。本轮实际读取了 references/notes/arxiv_2411.09190v1.txt 全文、workspace/run_f5_explain.py、workspace/run_tri_n1214.py、workspace/fqp_core.py，并列出 workspace 目录；写入 workspace/run_final_gaps.py（10928 字节）但未运行，因此没有 workspace/results_final_gaps.json，也没有任务 1、2、5 的新机器输出。任务 3（一般判据）与任务 4（n=14/16 的 p1 抽样）未做。本轮未调用 verify_overall，没有新定理或新证明；已通过验证的结果保持不变：符号条件引理（intermediate scope）、Theorem A 认证括号定理（final）、命题 P（final）、命题 Q（final）、命题 R（final）、命题 S（final）。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c6dd44c357bd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:54:53Z UTC / rec-81e12d7dbb9ac1d7 / research_note
+
+Title: run_final_gaps.py 已写未运行：任务1/2/5 合并脚本
+
+已写入 workspace/run_final_gaps.py（10928 字节）但本轮未运行，输出目标为 workspace/results_final_gaps.json。脚本合并三项任务：Task 1 对 F5 的 n=12,14、seeds 1,2 构造显式可行族 X=(1/2)(I+P)（P 为对称对合矩阵），用子集 DP best_involution_sum(M) 精确计算 min_π Σ_i M[i,π(i)]，得到上界 bound=0.5(tr M + s)+c，并与 F(f*) 比较，记录 bound_below_F、certified_gap_lb、gap_tri、bound_over_Ltri；Task 2 对 F4 n=12 s=1 先验证达到 F(f*) 的顶点 x* 给出的 X=x*x*ᵀ 的三角形松弛量 tri_slack，再用 5 组设置重算三角形 SDP：CLARABEL 默认、CLARABEL 收紧容差（tol_gap_abs=tol_gap_rel=tol_feas=1e−12）、SCS eps=1e−9/max_iters=100000、SCS eps=1e−10/max_iters=200000、SCS eps=1e−11/max_iters=500000，记录 L、excess=L−F_at、eig_min、tri_slack；Task 5 构造 WLOG 平移破坏 A_ii≤0 的显式 n=2 例子并做 4000 次 n=4 随机搜索统计违反率，同时检验 Footnote 1 中 aaᵀ 的 PSD 性与 −aaᵀ 的平凡可解性。当前无任何运行结果。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c6dd44c357bd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:54:53Z UTC / rec-3d3c033213967813 / research_note
+
+Title: 任务1候选解释：对合族 X=(1/2)(I+P) 给出 L_tri 上界
+
+任务 1 的候选解释（手工推导，尚未经代码验证）：取 P 为对称对合矩阵（P²=I，元素 ±1），令 X=(1/2)(I+P)。则 X⪰0（特征值 ∈{0,1}）、diag(X)=1；非对角元 ∈{0,1/2}，四条三角形不等式的最坏情形为 0−1/2−1/2=−1，恰好满足。因此 L_tri ≤ (1/2)(tr M + min_π Σ_i M[i,π(i)]) + c，其中内层最小值是「最小权完美匹配/对合」问题，可用 O(2ⁿn²) 子集 DP 精确求出。若该上界 < 0 = F(f*)，则 F5 上三角形 SDP 不闭合得到严格证明（而非仅数值观察）。该数值尚未计算；run_final_gaps.py 的 Task 1 已实现此计算但未运行。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c6dd44c357bd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:54:53Z UTC / rec-ee276fb8889904a9 / research_note
+
+Title: 任务2候选解释：顶点 x* 给出 L_tri≤F(f*) 的论证
+
+任务 2 的候选解释（手工推导，尚未用代码复核）：对任意实例，取达到 F(f*) 的顶点 x*，则 X=x*x*ᵀ 满足 X⪰0、diag(X)=1，且每个三角形左端取值 ∈{3,−1} ≥ −1，精确可行。故 L_tri ≤ tr(M x*x*ᵀ)+c = F(f*) 是定理，F4 n=12 s=1 上 1.46e−9 的越界只能是求解器精度伪影。该论证尚未用代码复核；run_final_gaps.py 的 Task 2 已写入顶点松弛量检查与 5 组求解器设置，但未运行。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c6dd44c357bd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:54:53Z UTC / rec-b3b357d2901ab9bd / counterexample
+
+Title: 反例：WLOG 平移 A→A+γB 不保持 A_ii≤0
+
+反例（手工算术，未调用 verify_overall）反驳「WLOG 平移 A→A+γB 后 A_ii≤0 仍保持」：取 n=2，A=diag(−1,−1)，B=diag(10,10)，α=−5，β=1。对一切 x∈{−1,1}²，xᵀAx=−2、xᵀBx=20，故 f(x)=(−2−5)/(20+1)=−1/3（常数），f*=−1/3<0。论文的 WLOG 需 γ≥1/3 使 δ*≥0，但保持 A'_ii=A_ii+γB_ii≤0 需 γ≤1/10。两者不相容：γ_min=1/3 > γ_max=1/10，不存在同时满足「δ*≥0」与「A'_ii≤0」的 γ。即 arXiv:2411.09190 Theorem 2.9 证明中「δ̄≥0 且 (A−δ̄B)_ii≤0」这一步，在 δ*<0 的实例上需要额外论证。范围：n=2 显式例子；run_final_gaps.py 的 Task 5 已写入该例与 4000 次随机搜索，但未运行。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c6dd44c357bd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:54:53Z UTC / rec-0d643bef2545fbd6 / counterexample
+
+Title: 反例：Footnote 1 的 Q⪯0 笔误与 rank-1 NSD 平凡可解
+
+反例/文本观察（手工算术，未调用 verify_overall）：arXiv:2411.09190v1 Footnote 1 写「rank(Q)=1, Q⪯0, (QP) is NP-hard since partition problem ... wherein Q=aaᵀ」。但 aaᵀ 是 PSD（特征值 ‖a‖²≥0），不是 NSD；而 rank-1 NSD 的 Q=−aaᵀ 是平凡可解的：x=sign(a) 给出 −(Σ|a_i|)²，即全局最小。故该处应为 Q⪰0。该观察反驳「rank-1 NSD 的 (QP) 是 NP-难」的说法，并指出原文符号笔误。范围：文本核对与手工算术；run_final_gaps.py 的 Task 5 已写入 200 次随机检验（aaᵀ 的 PSD 性与 −aaᵀ 的 sign(a) 最优性），但未运行。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c6dd44c357bd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:58:11Z UTC / rec-dc4a873ae5ccbe82 / failed_path
+
+Title: 失败路径：对合族 X=(1/2)(I+P) 上界在 F5 上为巨大正值，不能证明不闭合
+
+失败路径：用对合族 X=(1/2)(I+P) 证明 F5（rank(A)=rank(B)=2）上三角形加强 SDP 不闭合的设想被证伪。目标：构造显式可行族给出 L_tri 的上界，若该上界 < 0 = F(f*) 则严格证明 F5 上三角形 SDP 不能闭合认证间隙。方法：取 P 为对称对合矩阵（P²=I，元素 ±1），令 X=(1/2)(I+P)。则 X⪰0（特征值 ∈{0,1}）、diag(X)=1；非对角元 ∈{0,1/2}，四条三角形不等式最坏情形为 0−1/2−1/2=−1，恰好满足。因此 L_tri ≤ (1/2)(tr M + min_π Σ_i M[i,π(i)]) + c，其中内层最小值为最小权对合（完美匹配）问题，用子集 DP best_involution_sum 精确计算。实测（workspace/run_final_gaps.py Task 1，returncode 0，输出 workspace/results_final_gaps.json）：F5 n=12 s=1 得 F(f*)=+1.066e−14、L_tri=−6.043678、inv_bound=+119.382631、bound<F=False、gap_tri=5.9929；n=12 s=2 得 F=−6.395e−14、L_tri=−11.768777、inv_bound=+117.223324、gap_tri=11.7527；n=14 s=1 得 F=−2.842e−14、L_tri=−6.808781、inv_bound=+224.795151、gap_tri=6.7886；n=14 s=2 得 F=−4.974e−14、L_tri=−22.870572、inv_bound=+379.305103、gap_tri=22.8315。4/4 实例 bound<F 为 False。原因：tr(M) 与最小对合和均为大正数，而 L_tri 为负，该族给出的上界方向完全相反。教训：F5 上三角形 SDP 不闭合目前仍只是数值观察，未获严格证明；需要另找可行族（该族作废）。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-da5a83ba6189.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:58:11Z UTC / rec-c16c4b8edecfb907 / research_note
+
+Title: 任务2：顶点 x* 给出 L_tri≤F(f*) 的论证，SCS eps=1e−11 将越界压到 5.5e−14
+
+任务 2 解决：F4 n=12 s=1 上 L_tri 超过 F(f*) 的 1.46e−9 越界确认为求解器精度伪影。理论侧（局部推导，未调用 verify_overall）：对任意实例，取达到 F(f*)=min_x G_{f*}(x) 的顶点 x*，则 X=x*x*ᵀ 满足 X⪰0、diag(X)=1，且每个三角形左端取值 ∈{3,−1} ≥ −1，精确可行；故 L_tri ≤ tr(M x*x*ᵀ)+c = F(f*) 是定理，任何 L_tri>F(f*) 只能是数值误差。数值侧（workspace/run_final_gaps.py Task 2，输出 workspace/results_final_gaps.json）：F4 n=12 s=1 得 F(f*)=−2.309264e−14，tr(M x*x*ᵀ)+c=−1.065814e−14，min triangle slack=+0.000e+00。5 组设置重算：CLARABEL 默认 status=optimal_inaccurate、L=+1.911572e−06、excess=+1.912e−06；CLARABEL 收紧容差（tol_gap_abs=tol_gap_rel=tol_feas=1e−12）status=optimal_inaccurate、L 完全相同 +1.911572e−06；SCS eps=1e−9/max_iters=1e5 status=optimal、L=+1.463182e−09、excess=+1.463e−09；SCS eps=1e−10/max_iters=2e5 同值；SCS eps=1e−11/max_iters=5e5 status=optimal、L=+3.197442e−14、excess=+5.507e−14。结论：越界从约 1.9e−6 压到 5.5e−14，实质闭合；CLARABEL 收紧容差无效（数值完全相同），确认是其固有精度问题。范围：数值复核 + 局部推导，不是 verify_overall 形式验证。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-da5a83ba6189.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:58:11Z UTC / rec-7ae7e0be6121900b / counterexample
+
+Title: 反例：WLOG 平移 A→A+γB 不保持 A_ii≤0（n=2 显式例与 4000/4000 随机违反）
+
+反例：arXiv:2411.09190 中为把 δ* 变为非负而做的 WLOG 平移 A→A+γB（γ>0）不保持 A_ii≤0。显式 n=2 例：A=diag(−1,−1)，B=diag(10,10)，α=−5，β=1。对一切 x∈{−1,1}²，xᵀAx=−2、xᵀBx=20，故 f(x)=(−2−5)/(20+1)=−1/3（常数），f*=−1/3<0。使 δ*≥0 需 γ≥1/3；保持 A'_ii=A_ii+γB_ii≤0 需 γ≤1/10。γ_min=1/3 > γ_max=1/10，不存在同时满足两者的 γ；取 γ=1/3 时 A'_ii=2.333333>0。随机扫描（n=4，4000 trials，rng seed 2024；A 对称、A_ii~−U(0.1,3)，B 对称、B_ii~U(0.1,3)，α~U(−5,0)，β=max(1,−min_x xᵀBx+1)）：4000/4000 实例 f*<0，且 4000/4000 出现 γ_min>γ_max 的违反。含义：论文 Theorem 2.9 证明中「δ̄≥0 且 (A−δ̄B)_ii≤0」这一步在 δ*<0 的实例上需要额外论证。范围：n=2 显式例 + n=4 随机统计；未调用 verify_overall。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-da5a83ba6189.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:58:11Z UTC / rec-2baf028d7b4b6f02 / counterexample
+
+Title: 反例：Footnote 1 的 Q⪯0 笔误与 rank-1 NSD 平凡可解
+
+反例/文本观察：arXiv:2411.09190v1 Footnote 1 写「rank(Q)=1, Q⪯0, (QP) is NP-hard since partition problem ... wherein Q=aaᵀ」，但 aaᵀ 是 PSD（特征值 ‖a‖²≥0），不是 NSD；而 rank-1 NSD 的 Q=−aaᵀ 是平凡可解的：x=sign(a) 给出 −(Σ|a_i|)²，即全局最小值。数值检验（workspace/run_final_gaps.py Task 5，200 次随机 n=6 试验，rng seed 7）：aaT_is_psd=True；minus_aaT_trivially_solvable=True（min_x xᵀ(−aaᵀ)x = −(Σ|a_i|)² 在 x=sign(a) 处取到）。故该处符号应为 Q⪰0。范围：文本核对 + 手工算术 + 200 次随机检验；未调用 verify_overall。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-da5a83ba6189.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:58:11Z UTC / rec-a8de48407faa3f30 / research_note
+
+Title: 候选 Lemma T：argmin_Z q 在顶点 ⇒ 顶点枚举精确；400 实例 0 违反但必要性 192/230 失败
+
+候选 Lemma T（顶点枚举精确性的充分条件，尚未经 verify_overall，不得作为已验证结论引用）。设定：A=MᵀD_A M，B=MᵀD_B M，M∈ℝ^{d×n}，D_A,D_B 对称，α,β∈ℝ，den(x)=xᵀBx+β>0 于 {−1,1}ⁿ，f*=min_x f(x)，Q=D_A−f*D_B，q(y)=yᵀQy+c（c=α−f*β），Y={Mx:x∈{−1,1}ⁿ}，Z=conv(Y)，V(Z) 为 Z 的顶点集。Lemma T：若 min_{y∈Z} q(y) 在 Z 的某个顶点取到，则 min_{y∈Y} q(y)=min_{v∈V(Z)} q(v)，即顶点枚举精确。证明：V(Z)⊆Y⊆Z 给出 min_Z q ≤ min_Y q ≤ min_V q ≤ min_Z q，夹逼即得等号。数值检验（workspace/run_tasks34.py Task 3，returncode 0，输出 workspace/results_tasks34.json；400 个随机 d=2、n=4 实例，rng seed 31337，D_A=diag(dA) 且 dA~U(−3,3)，D_B=diag(dB) 且 dB~U(0,3)，α~U(−2,2)，β=max(1,−min_x xᵀBx+1)）：exact=230，argmin_Z_at_vertex=38，Lemma T 违反 0（38/38 成立），exact 但 argmin_Z 不在顶点 = 192（必要性严重失败），例如 min_Z=−1.457476 在边内部、min_V=0、min_Y=0。结论：argmin 在顶点是充分但远非必要的判据，与命题 S(i) 的 n=3 反例一致但规模更大。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-da5a83ba6189.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:58:11Z UTC / rec-a0f38286fbc1cb2c / research_note
+
+Title: 任务4：n=14/16/18 的 p₁ 与重启成功率公式比较，max|pred−obs|=0.0609
+
+任务 4 数值结果：n=14、16（2ⁿ 精确枚举）与 n=18（30000 抽样）的吸引域比例 p₁ 及与命题 S Part (ii) 公式 p(R)=1−(1−p₁)^R 的比较（workspace/run_tasks34.py Task 4，returncode 0，输出 workspace/results_tasks34.json）。实例 make_instance(n, 4242, "random")，在 λ=f* 处 F(f*)=0，成功判据 gap≤1e−6；嵌套重启观测 40 trials，Rs=(1,5,10,20,40)。n=14：f*=−12.151280、F(f*)=−8.527e−14；ls1 p₁=0.364014（0.63s）、spectral_ok=False、max|pred−obs|=0.0110（R=1 预测 0.3640/观测 0.3750；R=5 0.8960/0.9000；R=10 0.9892/1.0000；R=20 0.9999/1.0000；R=40 1.0000/1.0000）；ls2 p₁=0.382812（1.29s）、spectral_ok=True、预测恒 1、观测恒 1。n=16：f*=−23.857133、F(f*)=−2.842e−13；ls1 p₁=0.208374（2.57s）、spectral_ok=False、max|pred−obs|=0.0609（R=1 0.2084/0.1500；R=5 0.6891/0.7500；R=10 0.9034/0.9500；R=20 0.9907/0.9750；R=40 0.9999/1.0000）；ls2 p₁=0.627228（5.83s）、spectral_ok=True。n=18：f*=−11.255697、F(f*)=−5.684e−14；ls1 p₁=0.308533（1.72s，抽样）、spectral_ok=True；ls2 p₁=0.595233（3.40s）、spectral_ok=True；两行预测与观测均恒 1。全局 max|pred−obs|=0.0609（n=16 ls1；40 trials 二项标准差约 0.06，属抽样噪声）。保留：n=14 ls2、n=16 ls2、n=18 ls1、n=18 ls2 共 4 行 spectral_ok=True，预测恒为 1，不构成对公式的检验；真正检验公式的只有 n=14 ls1 与 n=16 ls1 两行。p₁ 随 n 增大而下降（ls1：0.364→0.208），ls2 维持 0.38–0.63。以上为数值观察，未调用 verify_overall。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-da5a83ba6189.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T21:58:11Z UTC / rec-2cbc380a9dbcb520 / research_note
+
+Title: 本轮执行状态、文件落盘与剩余未做项
+
+本轮执行状态与剩余未做项。已运行：workspace/run_final_gaps.py（returncode 0，输出 workspace/results_final_gaps.json，含任务 1、2、5）；workspace/check_env.py（returncode 0：Python 3.11.9、numpy 2.4.6、scipy 1.17.1、cvxpy 1.9.4、sympy 缺失 ModuleNotFoundError、cvxpy 求解器 ['CLARABEL','SCS','SCIPY','HIGHS','OSQP']）；新写并运行 workspace/run_tasks34.py（10331 字节，returncode 0，输出 workspace/results_tasks34.json，含任务 3、4）。已读 references/notes/arxiv_2411.09190v1.txt 全文、workspace/fqp_core.py、workspace/run_restarts.py、workspace/run_restart_theory.py、workspace/run_final_gaps.py。已写但未运行：workspace/check_lemmaT_general.py（3608 字节），用于检验 Lemma T 是否严格强于命题 R Part I 的凹性条件（即是否存在 argmin_Z q 在顶点但 Q 非 NSD 的实例）；本轮未执行，故无 workspace/results_lemmaT_general.json。本轮未调用 verify_overall，无新定理通过验证；已通过验证的结果保持不变：符号条件引理（intermediate scope）、Theorem A 认证括号定理（final）、命题 P（final）、命题 Q（final）、命题 R（final）、命题 S（final）。Lemma T 与「L_tri≤F(f*)」目前只有证明 + 数值支撑，不得作为已验证结论引用。剩余未做项：(1) 运行 check_lemmaT_general.py；(2) F5 上三角形 SDP 不闭合的严格证明（对合族已失败，需另找可行族）；(3) 把 arXiv:2411.09190 的核对结论（Theorem 2.9/2.11、Footnote 1 笔误、WLOG 平移隐患）写入 references/notes 或报告 notes 文件（仍未落盘）；(4) memory/research_log.md 与 memory/research_log.jsonl 由 Moonshine 侧写入。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-da5a83ba6189.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T22:01:09Z UTC / rec-48eaff95f8068e74 / research_note
+
+Title: Lemma T 严格强于凹性条件的数值审计（400 实例，0 违反，32/38 严格更一般）
+
+数值审计 workspace/check_lemmaT_general.py（returncode 0，输出 workspace/results_lemmaT_general.json）：检验候选 Lemma T（若 min_{y∈Z} q(y) 在 Z 的顶点取到，则 min_{y∈Y} q(y)=min_{v∈V(Z)} q(v)，即顶点枚举精确）是否严格强于命题 R Part I 的凹性条件 Q=D_A−f*D_B⪯0。设定与 run_tasks34.task3 相同的 400 个随机 d=2、n=4 实例（rng seed 31337；M~N(0,1)^{2×4}，D_A=diag(dA) 且 dA~U(−3,3)，D_B=diag(dB) 且 dB~U(0,3)，α~U(−2,2)，β=max(1,−min_x xᵀBx+1)），在 λ=f* 处计算 q(y)=yᵀQy+c、Y={Mx}、Z=conv(Y)、V(Z) 与 min_Z q 的取到位置。结果：trials=400；argmin_Z q 在顶点 38 个，其中 Q 为 NSD 仅 6 个、Q 不定 32 个；NSD 实例 6/6 顶点枚举精确（与命题 R Part I 一致）；Lemma T 违反 0（38/38 成立）；strictly_more_general=True。示例（at_vertex 但 Q 不定）：trial=18，eig=(−0.2597, 2.4544)，min_Z=min_V=min_Y=0。结论（数值观察，非形式验证）：Lemma T 严格强于凹性充分条件，且与命题 S(i) 的 n=3 精确反例方向一致。Lemma T 目前只有证明草图与本次数值审计，尚未提交 verify_overall，不得作为已验证结论引用。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-fbe7caa697dd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T22:01:09Z UTC / rec-9674e454ea46d25a / research_note
+
+Title: 精确有理数验证：rank-2 实例上 L_tri(f*)=L_shor(f*)=−1，认证间隙 1/3
+
+精确有理数验证 workspace/verify_tri_f5_theorem.py（returncode 0，输出 workspace/results_tri_f5_theorem.json），为命题 T 提供支撑证据。构造：n≥5 奇，A=11ᵀ−e₁e₁ᵀ，B=11ᵀ+e₂e₂ᵀ，α=0，β=1（用 fractions.Fraction 精确算术）。对 n=5,7,9 穷举 2ⁿ 个顶点得：f*=0，d_min=3，F(f*)=0，rank(A)=rank(B)=2；见证矩阵 X*=(n/(n−1))(I−J/n) 满足 diag_ok=True、tri_ok=True、psd_ok=True（P=I−J/n 对称幂等，缩放因子 n/(n−1)>0），最坏三角形松弛量 worst_tri=−3/(n−1)（n=5: −3/4；n=7: −1/2；n=9: −3/8），目标值 obj=−1<0=F(f*)，认证间隙下界 gap_lb=1/3。SDP（CLARABEL）对 n=5,7,9 均返回 status=optimal，L_shor=L_tri=−1.000000，gap_shor=gap_tri=0.333333。汇总 all_obj_lt_F=True、all_witness_feasible=True、all_rank2=True。该实例 A₁₁=0、A_ii=1（i≥2），违反 arXiv:2411.09190 Theorem 2.9 的 A_ii≤0，故不构成对该论文的反例。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-fbe7caa697dd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T22:01:09Z UTC / rec-ea0a95f7cd0e88dd / verification
+
+Title: 最终验证通过：命题 T 三维全部 correct（assumption 0.98 / computation 1.00 / logic 0.99）
+
+对命题 T（三角形加强 SDP 在 rank-2 实例上不闭合认证间隙）提交 verify_overall(scope="final")，结果 passed=true，overall_verdict=correct，reviewed_at=2026-12-28T22:00:21Z，repair_targets=[]。三维评审全部通过：assumption 维度（assumption-usage-reviewer，confidence 0.98，error_count=0）确认 n 奇用于迫使 s 为奇并达到 s=1、n≥5 提供 n≥4 以验证三角形不等式、A/B/α/β 定义用于 num/den 与 SDP 目标、对称/PSD/对角/三角形条件对见证 X* 逐条检查并用于下界、f*=0、F(f*)=0、d_min=3、L_tri(f*)=−1 用于认证间隙结论，无未声明假设；computation 维度（calculation-consistency-reviewer，confidence 1.00，error_count=0）确认秩计算、二次型求值、奇偶性与最小值论证、PSD/投影计算、三角形不等式检查、目标值求值与上下界全部一致正确；logic 维度（logical-chain-reviewer，confidence 0.99，error_count=0）确认秩推导、s 归约、最小值可达性、F(f*)=0、X* 可行性与目标值、两个松弛的匹配下界以及认证间隙结论均逻辑有效。无错误、无修复目标。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-fbe7caa697dd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T22:01:09Z UTC / rec-6107c94a8bedd7bd / project_result
+
+Title: 项目最终结果：命题 T 三角形加强 SDP 在 rank-2 实例上不闭合认证间隙（最终验证通过）
+
+项目最终结果命题 T（三角形加强 SDP 在 rank-2 实例上不闭合认证间隙）已通过 verify_overall(scope="final")（2026-12-28T22:00:21Z，passed=true，overall_verdict=correct，assumption 0.98 / computation 1.00 / logic 0.99 三维全部 correct，repair_targets=[]）。
+
+【设定】n≥5 为奇数；1 为全 1 向量，e₁、e₂ 为前两个标准基向量；A=11ᵀ−e₁e₁ᵀ，B=11ᵀ+e₂e₂ᵀ，α=0，β=1。对 x∈{−1,1}ⁿ 记 num(x)=xᵀAx+α，den(x)=xᵀBx+β，f(x)=num/den，f*=min_x f(x)，d_min=min_x den(x)，F(λ)=min_x(num(x)−λ·den(x))。令 T 为满足 X⪰0、diag(X)=1 且对一切互异 i,j,k 满足四条三角形不等式 X_ij+X_jk+X_ik≥−1、X_ij−X_jk−X_ik≥−1、−X_ij+X_jk−X_ik≥−1、−X_ij−X_jk+X_ik≥−1 的对称矩阵集合；L_tri(λ)=min{tr((A−λB)X)+α−λβ : X∈T}，L_shor(λ)=min{tr((A−λB)X)+α−λβ : X 对称、X⪰0、diag(X)=1}。
+
+【结论】(a) rank(A)=rank(B)=2；(b) 记 s=Σ_i x_i，则 num(x)=s²−1、den(x)=s²+2，故 den(x)≥3、d_min=3、num(x)≥0、f*=0；(c) F(f*)=0；(d) L_tri(f*)=L_shor(f*)=−1；(e) 认证间隙 |L_tri(f*)|/d_min=1/3>0，故三角形加强的 Shor 松弛不能闭合该实例的认证间隙。
+
+【证明要点】(a) A=11ᵀ−e₁e₁ᵀ 秩≤2，第 1 行减第 2 行为 −e₁ᵀ≠0 故秩≥2；B 同理（第 2 行减第 1 行为 e₂ᵀ）。(b) x_i²=1 给出 xᵀ(11ᵀ)x=s²、xᵀe₁e₁ᵀx=xᵀe₂e₂ᵀx=1；n 奇 ⇒ s 为奇整数 ⇒ |s|≥1 ⇒ s²≥1；取 (n+1)/2 个 +1 与 (n−1)/2 个 −1 得 s=1，故 d_min=3、f*=0。(c) F(f*)=min_x num(x)=min_x(s²−1)=0。(d) 上界：P=I−(1/n)11ᵀ 对称幂等（到 span{1} 的正交投影）故 P⪰0，X*=(n/(n−1))P⪰0，diag(X*)=(n/(n−1))(1−1/n)=1；非对角元恒为 −1/(n−1)，四条三角形左端为 −3/(n−1) 与 +1/(n−1)，n≥4 时均 ≥−1，故 X*∈T；目标值 tr((A−f*B)X*)+α−f*β=tr(AX*)=1ᵀX*1−X*₁₁=(n/(n−1))1ᵀP1−1=0−1=−1（因 P1=0），故 L_tri(f*)≤−1。下界：任意 X⪰0、diag(X)=1 有 tr(AX)=1ᵀX1−1≥−1，故 L_tri(f*)≥−1；同一上下界对更大的 Shor 可行集逐字适用，得 L_shor(f*)=−1。(e) |L_tri(f*)|/d_min=1/3>0 且 F(f*)=0。
+
+【支撑证据】workspace/verify_tri_f5_theorem.py（fractions.Fraction 精确有理数，输出 workspace/results_tri_f5_theorem.json）：n=5,7,9 均得 f*=0、d_min=3、F(f*)=0、rankA=rankB=2，见证 X* 的 diag_ok/tri_ok/psd_ok 全 True，worst_tri=−3/4、−1/2、−3/8，obj=−1，gap_lb=1/3；CLARABEL 返回 L_shor=L_tri=−1.000000、gap=0.333333、status=optimal；all_obj_lt_F、all_witness_feasible、all_rank2 均 True。
+
+【意义与范围限制】这是此前数值观察（results_tri_n1214.json 中 F5 族 rank(A)=rank(B)=2 上三角形 SDP 不闭合）的严格对应物，与命题 P（rank-1 PSD 情形 Shor 精确 ⇔ 主导坐标）一致，说明障碍是结构性的。该实例 A₁₁=0、A_ii=1（i≥2），违反 arXiv:2411.09190 Theorem 2.9 的 A_ii≤0，故不在该论文的多项式可解类内，不构成对该论文的反例。已写入 workspace/theorem_T_final.md（3639 字节）。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-fbe7caa697dd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-28T22:01:09Z UTC / rec-b6a30a2fe9e12118 / research_note
+
+Title: 本轮文件写入（theorem_T_final.md、notes_arxiv_2411_09190.md）与剩余未做项
+
+本轮文件落盘与剩余未做项。已写入 workspace/theorem_T_final.md（3639 字节，含命题 T 的最终陈述、证明、精确有理数证据与范围说明）与 workspace/notes_arxiv_2411_09190.md（4956 字节，补上此前一直缺的整理项）。notes 文件内容：arXiv:2411.09190（Meijia Yang, Yong Xia, 2024）的 Problem (P)、WLOG δ*≥0 平移、参数函数 f(δ) 与本项目 F(λ) 一致、Newton–Dinkelbach 更新 δ_{i+1}=f(x_i) 与 λ_{k+1}=f(x_k) 一致、Algorithm 1 look-ahead Newton、Lemma 2.4 Bregman 收缩、Theorem 2.8 O(n² log n)、Theorem 2.9/2.10/2.11/2.12、Footnote 1；与 F1/F2/F4/F5、符号条件引理、命题 P/Q/R 的逐条核对（F1 违反 A_ii≤0、F2 满足全部假设且实测易解、F4 满秩、F5 违反 A_ii≤0、命题 R 不构成反例因论文内层用 Ben-Ameur–Neto 递归）；两处文本观察（WLOG 平移 A→A+γB 不保持 A_ii≤0，n=2 显式例与 4000/4000 随机确认；Footnote 1 的「Q⪯0 ... Q=aaᵀ」应为 Q⪰0）。本轮新增落盘还包括 workspace/verify_tri_f5_theorem.py、workspace/results_tri_f5_theorem.json、workspace/results_lemmaT_general.json。研究模式下 memory/research_log.md 与 memory/research_log.jsonl 由 Moonshine 侧写入，本轮未直接写入。剩余未做项：Lemma T 尚未提交 verify_overall（目前只有证明草图与 400 实例审计：0 违反、32/38 严格更一般）；项目级已通过验证的结果共七项（符号条件引理 intermediate；Theorem A、命题 P、Q、R、S、T 均 final）。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-fbe7caa697dd.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-29T02:57:24Z UTC / rec-e7558018c4aa5033 / research_note
+
+Title: 续跑任务6（收尾）清单与约束
+
+续跑任务 6（收尾）清单与约束（来自 references/notes/next_prompt6.md）：(1) Lemma T 的最终验证——Lemma T（若 min_{y∈Z} q(y) 在 Z 的某个顶点取到，则 min_{y∈Y} q(y)=min_{v∈V(Z)} q(v)，即顶点枚举精确）此前只有证明与 400 实例数值审计（0 违反），需写成完整独立陈述与证明并调用 verify_overall(scope="final")，通过后写入 theorem 文件与报告，不通过则修；(2) 命题 T 推广尝试（time-box）——命题 T 只对显式构造的秩二实例族给出严格证明，对随机 F5 实例未逐例严格证明，需尝试推广到更多显式族或给出随机实例的下界族，做不到写清卡点；(3) 两处文本观察的形式化——arXiv:2411.09190 的 WLOG 平移 A→A+γB 不保持 A_ii≤0（给出显式反例）与 Footnote 1 的 Q⪯0 笔误（应为 Q⪰0），整理成正式反例/命题并提交 verify_overall（intermediate 或 final 自定），通过后记录；(4) 整理——新结果写入研究日志与报告，最后简短中文总结实际工作、数据、失败/未达预期与剩余未做项。约束：实际运行/记录，做不到写清原因，不改动已通过验证的结论（符号条件引理、Theorem A、命题 P、Q、R、S、T）。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c23ca669e724.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-29T02:57:24Z UTC / rec-1e910eacfdec8995 / verification
+
+Title: 最终验证通过：Lemma T 三维全部 correct
+
+对 Lemma T 提交 verify_overall(scope="final")，结果 passed=true，overall_verdict=correct，reviewed_at=2026-12-29T02:55:37Z，repair_targets=[]。被检命题：n≥1、d≥1、M∈ℝ^{d×n}，Y={Mx:x∈{−1,1}ⁿ}，Z=conv(Y)，V(Z) 为 Z 的顶点集，Q∈ℝ^{d×d} 对称，q(y)=yᵀQy；若 min_{y∈Z} q(y) 在 V(Z) 中某点取到，则 min_{y∈Y} q(y)=min_{v∈V(Z)} q(v)。三维评审全部通过：assumption 维度（assumption-usage-reviewer，confidence 0.86，error_count=0）确认 n≥1 与 {−1,1}ⁿ 有限非空给出 Y 有限非空、Z 为非空多胞体；Y 的有限性用于证明 V(Z)⊆Y；嵌套关系 V(Z)⊆Y⊆Z 用于最小值不等式；min_Z q 在顶点取到的假设用于 Step 4；并指出 Q 的对称性在主论证中不需要但与 NSD 注记相容，无假设使用错误。computation 维度（calculation-consistency-reviewer，confidence 0.99，error_count=0）确认 Step 3 的嵌套集最小值不等式、Step 4 与假设的结合、Step 1 的极点凸组合论证均无代数或边界错误；数值审计计数自洽（6+32=38，400 trials 中 0 违反），特征值 (−0.2597, 2.4544) 正确指示 Q 不定。logic 维度（logical-chain-reviewer，confidence 1.00，error_count=0）确认 Step 1 用极点性与有限凸表示正确证明 V(Z)⊆Y，Step 3 用集合包含下最小值的单调性得 min_Z q≤min_Y q≤min_V q，Step 4 得 min_V q≤min_Z q，夹逼迫使等号；凹性注记（紧多胞体上凹函数最小值在顶点取到）亦逻辑有效。无错误、无修复目标。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c23ca669e724.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-29T02:57:24Z UTC / rec-919d245e780a78a7 / verified_conclusion
+
+Title: Lemma T 顶点枚举精确性判据（已验证）
+
+Lemma T（顶点枚举精确性判据）已通过 verify_overall(scope="final")（2026-12-29T02:55:37Z，passed=true，overall_verdict=correct，assumption 0.86 / computation 0.99 / logic 1.00 三维全部 correct，repair_targets=[]）。
+
+【陈述】设 n≥1，d≥1，M∈ℝ^{d×n}。令 Y={Mx:x∈{−1,1}ⁿ}，Z=conv(Y)，V(Z) 为多胞体 Z 的顶点（极点）集。设 Q∈ℝ^{d×d} 对称，q(y)=yᵀQy。若 min_{y∈Z} q(y) 在 V(Z) 中某点取到，则 min_{y∈Y} q(y)=min_{v∈V(Z)} q(v)。
+
+【证明】{−1,1}ⁿ 有限非空 ⇒ Y 有限非空 ⇒ Z=conv(Y) 为 ℝ^d 中非空多胞体。Step 1（V(Z)⊆Y）：设 v∈V(Z)，因 v∈Z=conv(Y) 且 Y 有限，v=Σ_i λ_i y_i（y_i∈Y，λ_i≥0，Σλ_i=1）；若两个不同 y_i,y_j 带正权，则 v=λ_i y_i+λ_j y_j+(1−λ_i−λ_j)w（w∈Z，λ_i,λ_j>0）为 Z 中点的非平凡凸组合，与 v 为极点矛盾；故 v=y_i∈Y。Step 2：由定义 Y⊆Z，故 V(Z)⊆Y⊆Z。Step 3：对嵌套集取最小值得 min_{y∈Z} q(y)≤min_{y∈Y} q(y)≤min_{v∈V(Z)} q(v)。Step 4：由假设存在 v₀∈V(Z) 使 q(v₀)=min_{y∈Z} q(y)，故 min_{v∈V(Z)} q(v)≤q(v₀)=min_{y∈Z} q(y)。合并 Step 3 与 Step 4 迫使等号成立，得 min_{y∈Y} q(y)=min_{v∈V(Z)} q(v)。∎
+
+【注（回收命题 R Part I）】若 Q 负半定，则 q 在多胞体 Z 上凹，凹函数在多胞体上最小值在极点取到，故 Lemma T 的假设自动成立，命题 R Part I 是 Lemma T 的特例。Lemma T 严格更一般：数值审计（workspace/check_lemmaT_general.py → workspace/results_lemmaT_general.json，400 个随机 d=2、n=4 实例，rng seed 31337）中 min_Z q 在顶点取到的 38 个实例里仅 6 个 Q 为 NSD、32 个 Q 不定；Lemma T 违反 0；示例 trial=18，eig=(−0.2597, 2.4544)，min_Z=min_V=min_Y=0。
+
+【范围限制】判据是充分条件；命题 S(i) 的 n=3 精确反例与 400 实例审计（exact 230 例中 argmin_Z 不在顶点 192 例）表明它远非必要。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c23ca669e724.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-29T02:57:25Z UTC / rec-464bf18d9eb77e30 / research_note
+
+Title: 命题 T 推广族：21 个显式实例全部精确验证（未提交 verify_overall）
+
+命题 T 的显式族推广（任务 2）已实际运行：新写并运行 workspace/verify_prop_T_general.py（returncode 0，输出 workspace/results_prop_T_general.json）。
+
+【推广族】n 奇 ≥5，p∈[1,n]，q∈[0,n]；A=11ᵀ−Σ_{i∈S} e_ie_iᵀ（|S|=p），B=11ᵀ+Σ_{j∈T} e_je_jᵀ（|T|=q），α=0，β=1。记 s=Σ_i x_i，则 num(x)=s²−p、den(x)=s²+q+1；n 奇 ⇒ s 为奇整数 ⇒ s²≥1，且 s=1 可达。预测：f*=(1−p)/(q+2)，d_min=q+2，对 λ≤1 有 L(λ)=−p−λ(q+1)，故 L_shor(f*)=L_tri(f*)=−(p+q+1)/(q+2)，认证间隙=(p+q+1)/(q+2)²。命题 T 是 p=q=1（间隙 1/3）。
+
+【实测】n=5,7,9 × 7 组 (p,q)（(1,1),(1,0),(2,0),(3,1),(n,0),(n,n),(1,n)）共 21 例：summary 中 all_f_ok、all_dmin_ok、all_L_ok、all_gap_ok、all_sdp_match、all_tri_match 全部 True（SDP 用 CLARABEL，容差 1e−6）。代表行：n=5 p=1 q=1：f*=0，L=−1，gap=1/3，L_shor=L_tri=−1.000000；n=5 p=2 q=0：f*=−1/2，L=−3/2，gap=3/4；n=5 p=3 q=1：f*=−2/3，L=−5/3，gap=5/9；n=5 p=5 q=0：f*=−2，L=−3，gap=3/2；n=5 p=5 q=5：f*=−4/7，L=−11/7，gap=11/49；n=7 p=7 q=0：f*=−3，L=−4，gap=2；n=7 p=7 q=7：f*=−2/3，L=−5/3，gap=5/27；n=9 p=9 q=0：f*=−4，L=−5，gap=5/2（最大间隙，max_gap_case=9，max_gap_pq=(9,0)）；n=9 p=9 q=9：f*=−8/11，L=−19/11，gap=19/121；n=9 p=1 q=9：f*=0，L=−1，gap=1/11。
+
+【状态】该推广目前只有精确有理数穷举 + SDP 数值一致（21/21），尚未提交 verify_overall，不得作为已验证结论引用；随机 F5 实例的逐例严格下界仍未给出。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c23ca669e724.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-29T02:57:25Z UTC / rec-99b036e4ef7d63f7 / counterexample
+
+Title: 反例：WLOG 平移 A→A+γB 不保持 A_ii≤0（精确例 + 278/279 随机违反）
+
+反例（精确有理数 + 随机扫描）反驳「arXiv:2411.09190 的 WLOG 平移 A→A+γB、α→α+γβ 保持 A_ii≤0」：workspace/verify_text_observations.py Part A（returncode 0，输出 workspace/results_text_observations.json）。
+
+【显式 n=2 例】A=diag(−1,−1)，B=diag(10,10)，α=−5，β=1。对一切 x∈{−1,1}²，xᵀAx=−2、xᵀBx=20，故 f(x)=(−2−5)/(20+1)=−1/3（四个顶点全为 −1/3），f*=−1/3。平移后 f'(x)=f(x)+γ，使 δ*≥0 需 γ≥γ_min=−f*=1/3；保持 A'_ii=A_ii+γB_ii≤0 需 γ≤γ_max=min_i(−A_ii/B_ii)=1/10。γ_min=1/3>γ_max=1/10，exists_gamma=False；取 γ=1/3 时 A'_ii=7/3>0（A_shifted_diag_nonpos=False）。
+
+【随机扫描】n=4，4000 trials，rng seed 2024；A、B 对称整数随机（元素 ∈[−3,3]），α∈[−5,5]，β∈[1,5]，仅保留所有顶点 den>0 的实例。f*<0 的实例 279 个，其中平移破坏 A_ii≤0 的 278 个（fraction=0.996416）。示例：A_diag=[−2,−1,−3,−2]、B_diag=[3,1,0,0]、f*=−4、γ_min=4；A_diag=[1,2,−3,0]、B_diag=[1,2,2,1]、f*=−8、γ_min=8。
+
+【含义与状态】论文 Theorem 2.9 证明中「δ̄≥0 且 (A−δ̄B)_ii≤0」这一步在 δ*<0 的实例上需要额外论证。该反例本轮未提交 verify_overall，仅为精确计算 + 随机扫描确认的观察。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c23ca669e724.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-29T02:57:25Z UTC / rec-96189a45894b3484 / counterexample
+
+Title: 反例：Footnote 1 的 Q⪯0 笔误与 rank-1 NSD 平凡可解（200 次检验确认）
+
+反例/文本观察（数值确认）反驳 arXiv:2411.09190v1 Footnote 1 的表述「rank(Q)=1, Q⪯0, (QP) is NP-hard since partition problem ... wherein Q=aaᵀ」：workspace/verify_text_observations.py Part B（returncode 0，输出 workspace/results_text_observations.json）。
+
+【论证】Q=aaᵀ 是 PSD（特征值 ‖a‖²≥0），不是 NSD；而 rank-1 NSD 的 Q=−aaᵀ 是平凡可解的：min_{x∈{−1,1}ⁿ} xᵀ(−aaᵀ)x=−(aᵀx)² 在 x=sign(a) 处取到 −(Σ|a_i|)²，即全局最小值。故该处符号应为 Q⪰0。
+
+【数值检验】n=6，200 trials，rng seed 7，a 为整数随机向量（元素 ∈[−5,5]，跳过全零）：aaT_is_psd=True（Q=aaᵀ 最小特征值 ≥−1e−9）；minus_aaT_trivially_solvable=True（x=sign(a)（零分量取 1）给出的值与 2ⁿ 穷举最小值一致，容差 1e−9）。
+
+【状态】本轮未提交 verify_overall，仅为文本核对 + 手工算术 + 200 次随机检验的观察。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c23ca669e724.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`
+
+## 2026-12-29T02:57:25Z UTC / rec-38e80c954f3a024c / research_note
+
+Title: 本轮执行状态、文件落盘与剩余未做项
+
+本轮执行状态与剩余未做项。
+
+【已落盘】workspace/theorem_LemmaT_final.md（2398 字节，含 Lemma T 最终陈述、四步证明、回收命题 R Part I 的注记、400 实例审计摘要与验证时间/三维置信度）；workspace/verify_prop_T_general.py（5125 字节）与 workspace/results_prop_T_general.json；workspace/verify_text_observations.py（5361 字节）与 workspace/results_text_observations.json。已读取 references/notes/next_prompt6.md 并列出 workspace 目录。
+
+【已通过验证】Lemma T 通过 verify_overall(scope="final")（2026-12-29T02:55:37Z，passed=true，overall_verdict=correct，assumption 0.86 / computation 0.99 / logic 1.00，repair_targets=[]）。项目级已通过验证的结果共八项：符号条件引理（intermediate scope）；Theorem A、命题 P、Q、R、S、T、Lemma T（均 final，correct）。本轮未改动任何已通过验证的结论。
+
+【未完成】(1) 命题 T 推广族（21 个显式实例）未提交 verify_overall，目前只有精确有理数 + SDP 数值一致；(2) 两处文本观察（WLOG 平移破坏 A_ii≤0；Footnote 1 的 Q⪯0 笔误）未提交 verify_overall（任务书要求 intermediate 或 final），目前只是精确计算 + 随机扫描确认的观察；(3) 随机 F5 实例的逐例严格下界仍未给出（仅显式族有严格证明）；(4) memory/research_log.md 与 memory/research_log.jsonl 的最终写入需 Moonshine 侧完成。
+
+Source refs:
+- `sessions/session-30f7b2b392/turns/round-c23ca669e724.json.gz`
+- `sessions/session-30f7b2b392/messages.jsonl`
+- `sessions/session-30f7b2b392/tool_events.jsonl`

@@ -83,13 +83,20 @@
 
 内层求解器带误差时，Dinkelbach 的迭代行为与认证下界已有严格结果；启发式内层（谱 / SDP / 投影梯度 + 局部搜索）在本试点中常有效但不保证；低秩并不带来易解性——rank-1 PSD 等价于数划分，Shor 松弛只在主导坐标或 r = 0 时精确；三角形加强 SDP 能闭合 random / F4 的间隙，但闭合不了 rank-1 PSD 与 F5 的间隙。
 
-## 二次开发
+## 二次开发（基于 Moonshine 开源智能体）
 
-在 Moonshine 开源智能体的研究流程之上，我们为分式 QP 问题写了领域代码（均在 `workspace/`）：
+**直接使用的平台能力**：文件读写（mcp_filesystem_read_file / write_file / list_directory / search_files）、代码执行（run_python_script）、验证门禁（verify_overall 及 verify_correctness_assumption / computation / logic）、问题质量门（assess_problem_quality）、研究记忆（research_log：problem / research_note / verification / failed_path / counterexample / project_result）、研究外壳（Moonshine shell、research-control-loop、research 模式）。
 
-- `qp_solver.py`、`exp_dinkelbach_ext.py`、`test_qp_solver.py`：求解器、三批实验与数值测试；
-- `fqp_core.py`、`run_*.py`、`verify_*.py`：二元分式 QP 试点的实例生成、精确/启发式内层求解器、认证下界、秩条件与反例审计；
-- 这些脚本由智能体在研究过程中调用，配合 `run_python_script`、`verify_overall`（假设 / 计算 / 逻辑三维验证）、质量门评审与研究日志，形成“设计问题 → 推导 → 实验 → 反例与失败路径 → 验证”的闭环。
+**自研领域脚本（workspace/，由智能体在研究过程中调用）**：
+
+- 求解器：`qp_solver.py`（frac_obj、_solve_subproblem_box/simplex、dinkelbach_box/simplex）；`fqp_core.py`（make_instance、exact_optimum、inner_exact/spectral/sdp/cont、local_search、dinkelbach）
+- 实验：`exp_dinkelbach_ext.py`（run_batch1/2/3、oracle_exact/eps/cvxpy/slsqp_local、lambda_star、F_val、denom_bounds、face_enum_box）；`run_pilot.py`、`run_followup.py`、`run_rank_probe.py`、`run_rank_cond.py`、`run_certified.py`、`run_certified_v2.py`、`run_certified_v3.py`、`run_tri_followup.py`、`run_tri_n1214.py`、`run_tri_witness.py` 等
+- 验证与审计：`test_qp_solver.py`、`verify_certified_theorem.py`、`verify_prop_b.py`、`verify_prop_p_fix.py`、`verify_rank_analytic.py`、`verify_rank1_psd.py`、`verify_zonotope_*.py`、`verify_lemma_s_necessity.py`、`verify_tri_f5_theorem.py`、`verify_prop_T_general.py`、`verify_text_observations.py`
+- 日志与检查：`analyze_*.py`、`check_*.py`、`_append_log.py`、`_verify_log.py`
+
+**研究纪律**：每个问题先过质量门；结论按假设、计算、逻辑三维验证；失败必记 failed_path（卡在哪一步 / 精确数字 / 障碍类别）；counterexample 单独记账；数字以落盘 JSON 为准，没复现的写“未复现”。
+
+规模：`workspace/` 92 个文件、7 份最终报告、153 条研究日志、8 个通过项目内最终验证的结论。
 
 ## 参考文献
 

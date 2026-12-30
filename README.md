@@ -26,7 +26,7 @@ $$
 其中 $A,B$ 为实对称矩阵，且对一切 $x\in S$ 有 $0 < \delta \le D(x) \le M$。记
 
 $$
-\lambda^* = \min_{x\in S} f(x),\qquad
+\lambda^{\ast} = \min_{x\in S} f(x),\qquad
 G_\lambda(x) = N(x) - \lambda D(x),\qquad
 F(\lambda) = \min_{x\in S} G_\lambda(x).
 $$
@@ -37,30 +37,30 @@ $$
 G_{\lambda_k}(x_k) \le F(\lambda_k) + \varepsilon_k,
 $$
 
-然后更新 $\lambda_{k+1} = f(x_k)$，记 $e_k = \lambda_k - \lambda^*$。固定 $\lambda$ 后的二次规划子问题就是「内层」，负责解它的 CVXPY / SLSQP / 精确枚举是内层求解器。
+然后更新 $\lambda_{k+1} = f(x_k)$，记 $e_k = \lambda_k - \lambda^{\ast}$。固定 $\lambda$ 后的二次规划子问题就是「内层」，负责解它的 CVXPY / SLSQP / 精确枚举是内层求解器。
 
 ### 1.2 主要结论
 
 **结论 1：收敛性与最坏误差上界（阶段一，3 轮验证，2 轮被打回后通过）**
 
 - 包络 $F$ 为凹函数、严格递减，且对 $\lambda_1<\lambda_2$ 有斜率界
-  $\delta(\lambda_2-\lambda_1) \le F(\lambda_1)-F(\lambda_2) \le M(\lambda_2-\lambda_1)$，$F(\lambda^*)=0$；
-- 精确内层（$\varepsilon=0$）：$e_{k+1} \le (1-\delta/M)e_k$；
-- 近似内层：$e_{k+1} \le \dfrac{\varepsilon}{\delta} + \left(1-\dfrac{\delta}{M}\right)\left(e_k-\dfrac{\varepsilon}{\delta}\right)_+$，从而
-  $e_k \le \dfrac{\varepsilon}{\delta} + \left(1-\dfrac{\delta}{M}\right)^k\left(e_0-\dfrac{\varepsilon}{\delta}\right)_+$；
-- 对任意 $\eta>\varepsilon/\delta$，达到 $\lambda_k\le\lambda^*+\eta$ 的迭代步数满足
-  $k \ge \dfrac{M}{\delta}\log\dfrac{e_0-\varepsilon/\delta}{\eta-\varepsilon/\delta}$；$\delta=M$（分母为常值）单列处理；
-- 凸 QP 归约：若 $A\succeq0$、$B\preceq0$、$N\ge0$、$D>0$，则 $Q_\lambda=A-\lambda B\succeq0$，每个参数子问题都是凸二次规划。**收敛性证明本身不用凸性**，凸性只决定子问题好不好解。
+  $\delta(\lambda_2-\lambda_1) \le F(\lambda_1)-F(\lambda_2) \le M(\lambda_2-\lambda_1)$， $F(\lambda^{\ast})=0$；
+- 精确内层（ $\varepsilon=0$）： $e_{k+1} \le (1-\delta/M)e_k$；
+- 近似内层： $e_{k+1} \le \dfrac{\varepsilon}{\delta} + \left(1-\dfrac{\delta}{M}\right)\max\left(e_k-\dfrac{\varepsilon}{\delta},\,0\right)$，从而
+  $e_k \le \dfrac{\varepsilon}{\delta} + \left(1-\dfrac{\delta}{M}\right)^k\max\left(e_0-\dfrac{\varepsilon}{\delta},\,0\right)$；
+- 对任意 $\eta>\varepsilon/\delta$，达到 $\lambda_k\le\lambda^{\ast}+\eta$ 的迭代步数满足
+  $k \ge \dfrac{M}{\delta}\log\dfrac{e_0-\varepsilon/\delta}{\eta-\varepsilon/\delta}$； $\delta=M$（分母为常值）单列处理；
+- 凸 QP 归约：若 $A\succeq0$、 $B\preceq0$、 $N\ge0$、 $D>0$，则 $Q_\lambda=A-\lambda B\succeq0$，每个参数子问题都是凸二次规划。**收敛性证明本身不用凸性**，凸性只决定子问题好不好解。
 
 **结论 2：分母自适应上界（阶段二，4 轮复核通过）**
 
-定义最优解集 $X^*=\arg\min_S f$ 上的最大分母 $\widehat D=\max_{x\in X^*} D(x)$（它总满足 $\widehat D\ge\delta$），并记 $d_k=D(x_k)$、$\widehat\rho=1-\widehat D/M$。最终结论包括：
+定义最优解集 $X^{\ast}=\arg\min_S f$ 上的最大分母 $\widehat D=\max_{x\in X^{\ast}} D(x)$（它总满足 $\widehat D\ge\delta$），并记 $d_k=D(x_k)$、 $\widehat\rho=1-\widehat D/M$。最终结论包括：
 
 - 单步不等式 $e_{k+1}\le e_k\bigl(1-\widehat D/d_k\bigr)+\varepsilon_k/d_k$；
 - 常数误差 $\varepsilon_k\equiv\varepsilon$ 时，界用 $\widehat\rho$ 收缩，渐近误差底为
   $\limsup_{k\to\infty} e_k \le \varepsilon/\min(\widehat D,\liminf_k d_k) \le \varepsilon/\delta$；
   **把无条件界写成 $\varepsilon/\widehat D$ 不成立，必须保留 $\min$**；
-- 精确内层时迭代超线性（$e_{k+1}/e_k\to0$）；相对精度内层（$\varepsilon_k\le\gamma_k e_k$，$\gamma_k\to0$）时 $e_k\to0$；
+- 精确内层时迭代超线性（ $e_{k+1}/e_k\to0$）；相对精度内层（ $\varepsilon_k\le\gamma_k e_k$， $\gamma_k\to0$）时 $e_k\to0$；
 - 可计算夹逼 $-\dfrac{F(\lambda_k)}{M}\le e_k\le-\dfrac{F(\lambda_k)}{\delta}$，并给出可实现的停止规则；
 - 两个具体实例说明 $\varepsilon/\delta$ 与 $\varepsilon/\widehat D$ 两种误差底都是可达的（尖锐性）。
 
@@ -72,12 +72,12 @@ $Q_\lambda=A-\lambda B\succeq0$ 时子问题是凸 QP，好解；否则只能用
 
 | 批次 | 内容 | 规模 | 结果 |
 |---|---|---|---|
-| Batch1 | 凸–凹随机实例：规模、参数、初值变化，检查步数界 | $n=2$–$5$、4 组 $\delta/M$、3 种初值，共 72 个实例 | 全部通过；实测 1–3 步收敛，理论上界 24–199 步 |
-| Batch2 | 控制内层误差，检查终值误差落在哪个界附近 | $n=3$，$\varepsilon=10^{-8},10^{-6},10^{-4}$，3 组 $\delta/M$（修正测量口径后 9 行结果） | 全部通过；终值约 $0.9\,\varepsilon/\widehat D$，相对旧上界 $\varepsilon/\delta$ 只有 0.15–0.45 |
-| Batch3 | 越出凸–凹条件：非凸、不定情形，比较三种求解器 | $A$ 不定、$B$ 半正定、$B$ 不定等，共 10 行 | 精确枚举都收敛；CVXPY 强设半正定时有 2 个不定矩阵算例报错；SLSQP 这几个算例都通过（原先预想的局部失败没有出现） |
+| Batch1 | 凸–凹随机实例：规模、参数、初值变化，检查步数界 | $n=2$– $5$、4 组 $\delta/M$、3 种初值，共 72 个实例 | 全部通过；实测 1–3 步收敛，理论上界 24–199 步 |
+| Batch2 | 控制内层误差，检查终值误差落在哪个界附近 | $n=3$， $\varepsilon=10^{-8},10^{-6},10^{-4}$，3 组 $\delta/M$（修正测量口径后 9 行结果） | 全部通过；终值约 $0.9\,\varepsilon/\widehat D$，相对旧上界 $\varepsilon/\delta$ 只有 0.15–0.45 |
+| Batch3 | 越出凸–凹条件：非凸、不定情形，比较三种求解器 | $A$ 不定、 $B$ 半正定、 $B$ 不定等，共 10 行 | 精确枚举都收敛；CVXPY 强设半正定时有 2 个不定矩阵算例报错；SLSQP 这几个算例都通过（原先预想的局部失败没有出现） |
 
 说明：
-- 这些实例是**代码生成的合成测试实例**，不是从真实业务或外部数据集抽样；目的是分别控制 $\delta/M$、$\varepsilon$ 和凸性，验证理论界。
+- 这些实例是**代码生成的合成测试实例**，不是从真实业务或外部数据集抽样；目的是分别控制 $\delta/M$、 $\varepsilon$ 和凸性，验证理论界。
 - Batch3 中 $\delta=0$ 的例子是假设不成立，不是算法反例；这里的「通过」只指该次运行找到了解，不替代理论证明。
 - Batch2 初版曾因协议错误得到 15 行，修正后为 9 行。
 - 额外还有二元试点（见第二节）：「附加研究」。
@@ -113,7 +113,7 @@ python exp_dinkelbach_ext.py batch3            # 非凸 / 不定情形
 
 ### 1.5 研究过程与迭代记录
 
-- **阶段一**：先过问题质量门（0.54），写第一版定理与步数界；验证门禁第 1 轮打回（$\delta=M$ 时分母为常值需单列），第 2 轮打回（把起点和第一个输出写混），第 3 轮通过；数值参考也从 simplex 网格换成 SLSQP，差从 $1.5\times10^{-5}$ 降到 $1.1\times10^{-16}$。
+- **阶段一**：先过问题质量门（0.54），写第一版定理与步数界；验证门禁第 1 轮打回（ $\delta=M$ 时分母为常值需单列），第 2 轮打回（把起点和第一个输出写混），第 3 轮通过；数值参考也从 simplex 网格换成 SLSQP，差从 $1.5\times10^{-5}$ 降到 $1.1\times10^{-16}$。
 - **阶段二**：初版把上界写得太满，被三个反例打回（无条件 $\varepsilon/\widehat D$、相对精度需分情况、单边割线只能写成极限），改成保留 $\min$ 的实例上界，4 轮复核通过。
 - **阶段三**：三批计算实验，另有两轮实验协议/求解器问题的修正记录。
 - **记录**：184 条 JSONL 研究记录、约 2410 行 `research_log.md`、26 条失败路径、49 条验证记录，均可回查。研究记录在 `continuous_fqp/memory/research_log.jsonl` 与 `continuous_fqp/workspace/blueprint.md`。

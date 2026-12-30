@@ -1,0 +1,33 @@
+{
+ "rows": [
+  {
+   "n": 2,
+   "max_abs_diff_vs_cvxpy": 4.5008441418303846e-13,
+   "indef_enum_value": -1.01305581939,
+   "indef_best_of_20000_samples": -1.0050803588863375,
+   "enum_not_worse": true
+  },
+  {
+   "n": 3,
+   "max_abs_diff_vs_cvxpy": 2.220446049250313e-16,
+   "indef_enum_value": -0.41937633060296475,
+   "indef_best_of_20000_samples": -0.3562768792866482,
+   "enum_not_worse": true
+  },
+  {
+   "n": 4,
+   "max_abs_diff_vs_cvxpy": 6.661338147750939e-16,
+   "indef_enum_value": -3.7614436137929537,
+   "indef_best_of_20000_samples": -3.5428764744792196,
+   "enum_not_worse": true
+  },
+  {
+   "n": 5,
+   "max_abs_diff_vs_cvxpy": 8.881784197001252e-16,
+   "indef_enum_value": -6.2800854247436915,
+   "indef_best_of_20000_samples": -5.5359848377438325,
+   "enum_not_worse": true
+  }
+ ],
+ "elapsed": 0.36246538162231445
+}

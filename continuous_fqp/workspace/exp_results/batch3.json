@@ -1,0 +1,152 @@
+{
+ "rows": [
+  {
+   "kind": "A_indef",
+   "mode": "exact_global_enum",
+   "delta": 3.0,
+   "M": 6.0,
+   "rho": 0.5,
+   "lam_star": 0.22099333211430017,
+   "lam0": 0.4446562746092682,
+   "e0": 0.22366294249496804,
+   "min_eig_Q_at_lam0": -0.555343725390732,
+   "n_iter": 5,
+   "terminal_e": 2.7755575615628914e-17,
+   "monotone": true,
+   "rate_ok": true,
+   "K_obs_1e-6": 2,
+   "K_th_1e-6": 25,
+   "bound_ok": true
+  },
+  {
+   "kind": "A_indef",
+   "mode": "cvxpy_assume_PSD",
+   "error": "SolverError(OSQPException(4))"
+  },
+  {
+   "kind": "A_indef",
+   "mode": "slsqp_local_single_start",
+   "delta": 3.0,
+   "M": 6.0,
+   "lam_star": 0.22099333211430017,
+   "lam_final": 0.2209933321143002,
+   "lam_final_minus_lamstar": 2.7755575615628914e-17,
+   "max_oracle_gap": 1.1102230246251565e-16,
+   "n_iter": 5,
+   "terminal_e": 2.7755575615628914e-17,
+   "oracle_inequality_violated": false
+  },
+  {
+   "kind": "B_psd",
+   "mode": "exact_global_enum",
+   "delta": 2.0,
+   "M": 4.9,
+   "rho": 0.5918367346938775,
+   "lam_star": 0.2777432221110124,
+   "lam0": 0.5447156715242816,
+   "e0": 0.2669724494132692,
+   "min_eig_Q_at_lam0": 0.02957604427828407,
+   "n_iter": 4,
+   "terminal_e": 5.551115123125783e-17,
+   "monotone": true,
+   "rate_ok": true,
+   "K_obs_1e-6": 2,
+   "K_th_1e-6": 31,
+   "bound_ok": true
+  },
+  {
+   "kind": "B_psd",
+   "mode": "cvxpy_assume_PSD",
+   "delta": 2.0,
+   "M": 4.9,
+   "lam_star": 0.2777432221110124,
+   "lam_final": 0.2777432221110123,
+   "lam_final_minus_lamstar": -5.551115123125783e-17,
+   "max_oracle_gap": 0.0,
+   "n_iter": 4,
+   "terminal_e": 5.551115123125783e-17,
+   "oracle_inequality_violated": false
+  },
+  {
+   "kind": "B_psd",
+   "mode": "slsqp_local_single_start",
+   "delta": 2.0,
+   "M": 4.9,
+   "lam_star": 0.2777432221110124,
+   "lam_final": 0.2777432221110124,
+   "lam_final_minus_lamstar": 0.0,
+   "max_oracle_gap": 4.218847493575595e-15,
+   "n_iter": 4,
+   "terminal_e": 0.0,
+   "oracle_inequality_violated": false
+  },
+  {
+   "kind": "B_indef",
+   "mode": "exact_global_enum",
+   "delta": 1.0,
+   "M": 3.707016414365369,
+   "rho": 0.7302412807979979,
+   "lam_star": 0.3257010612849371,
+   "lam0": 0.8266000549924543,
+   "e0": 0.5008989937075172,
+   "min_eig_Q_at_lam0": -0.2365747928180671,
+   "n_iter": 5,
+   "terminal_e": 0.0,
+   "monotone": true,
+   "rate_ok": true,
+   "K_obs_1e-6": 2,
+   "K_th_1e-6": 49,
+   "bound_ok": true
+  },
+  {
+   "kind": "B_indef",
+   "mode": "cvxpy_assume_PSD",
+   "error": "SolverError(OSQPException(4))"
+  },
+  {
+   "kind": "B_indef",
+   "mode": "slsqp_local_single_start",
+   "delta": 1.0,
+   "M": 3.707016414365369,
+   "lam_star": 0.3257010612849371,
+   "lam_final": 0.3257010612849372,
+   "lam_final_minus_lamstar": 1.1102230246251565e-16,
+   "max_oracle_gap": 1.8735013540549517e-16,
+   "n_iter": 5,
+   "terminal_e": 1.1102230246251565e-16,
+   "oracle_inequality_violated": false
+  },
+  {
+   "kind": "D_vanishing",
+   "mode": "exact_global_enum",
+   "delta": 0.0,
+   "M": 3.0,
+   "lam_star": 0.692054323002322,
+   "lam0": 2.233334253249555,
+   "n_iter": 6,
+   "terminal_e": -1.1102230246251565e-16,
+   "monotone": true,
+   "note": "delta=0: hypothesis violated, rho=1, complexity formula k >= (M/delta)log(...) is infinite; iteration nevertheless converged monotonically, no rate bound testable"
+  }
+ ],
+ "failed_paths": [
+  {
+   "kind": "A_indef",
+   "mode": "cvxpy_assume_PSD",
+   "mechanism": "cvxpy raised: SolverError(OSQPException(4))",
+   "lam_star": 0.22099333211430017
+  },
+  {
+   "kind": "B_indef",
+   "mode": "cvxpy_assume_PSD",
+   "mechanism": "cvxpy raised: SolverError(OSQPException(4))",
+   "lam_star": 0.3257010612849371
+  }
+ ],
+ "summary": {
+  "n_rows": 10,
+  "n_failed_paths": 2,
+  "exact_enum_all_converged": true,
+  "elapsed": 0.2901318073272705
+ }
+}
